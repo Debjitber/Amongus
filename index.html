@@ -269,9 +269,12 @@
 
         .role-cards-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 16px;
             width: 100%;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 8px;
         }
 
         .role-card {
@@ -296,6 +299,12 @@
             transform: translateY(-4px);
         }
 
+        .role-card-invalid {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
         .role-card.selected#card-crewmate {
             background: rgba(37, 99, 235, 0.08);
             border-color: #2563eb;
@@ -318,6 +327,42 @@
             background: rgba(217, 70, 239, 0.08);
             border-color: #d946ef;
             box-shadow: 0 0 15px rgba(217, 70, 239, 0.3);
+        }
+
+        .role-card.selected#card-seer {
+            background: rgba(253, 224, 71, 0.08);
+            border-color: #fde047;
+            box-shadow: 0 0 15px rgba(253, 224, 71, 0.3);
+        }
+
+        .role-card.selected#card-agent {
+            background: rgba(21, 128, 61, 0.08);
+            border-color: #15803d;
+            box-shadow: 0 0 15px rgba(21, 128, 61, 0.3);
+        }
+
+        .role-card.selected#card-engineer {
+            background: rgba(6, 182, 212, 0.08);
+            border-color: #06b6d4;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .role-card.selected#card-detective {
+            background: rgba(99, 102, 241, 0.08);
+            border-color: #6366f1;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .role-card.selected#card-doctor {
+            background: rgba(16, 185, 129, 0.08);
+            border-color: #10b981;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .role-card.selected#card-spy {
+            background: rgba(225, 29, 72, 0.08);
+            border-color: #e11d48;
+            box-shadow: 0 0 15px rgba(225, 29, 72, 0.3);
         }
 
         .role-image-container {
@@ -359,6 +404,22 @@
 
         #card-joker .role-title {
             color: #d946ef;
+        }
+
+        #card-seer .role-title {
+            color: #fde047;
+        }
+
+        #card-agent .role-title {
+            color: #15803d;
+        }
+
+        #card-engineer .role-title {
+            color: #06b6d4;
+        }
+
+        #card-detective .role-title {
+            color: #6366f1;
         }
 
         .role-desc {
@@ -403,6 +464,59 @@
             background: #d946ef;
             color: white;
             box-shadow: 0 0 8px rgba(217, 70, 239, 0.5);
+        }
+
+        .role-card.selected#card-doctor .role-status-badge {
+            background: #10b981;
+            color: white;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+        }
+
+        .role-card.selected#card-spy .role-status-badge {
+            background: #e11d48;
+            color: white;
+            box-shadow: 0 0 8px rgba(225, 29, 72, 0.5);
+        }
+
+        .role-card.selected#card-janitor .role-status-badge {
+            background: #475569;
+            color: white;
+            box-shadow: 0 0 8px rgba(71, 85, 105, 0.5);
+        }
+
+        /* Doctor UI Buttons */
+        .doctor-btn {
+            position: absolute;
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: 950;
+            color: black;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+            pointer-events: auto;
+            border: 4px solid #fff;
+            transition: transform 0.1s ease;
+            user-select: none;
+        }
+        .doctor-btn:active {
+            transform: scale(0.9);
+        }
+        #doctor-move-btn {
+            right: 25px;
+            bottom: 140px;
+            background: radial-gradient(circle, #f97316 40%, #ea580c 100%); /* Orange-Orange gradient */
+            box-shadow: 0 0 25px rgba(249, 115, 22, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        #doctor-heal-btn {
+            right: 120px;
+            bottom: 140px;
+            background: radial-gradient(circle, #10b981 40%, #059669 100%); /* Clinical Emerald gradient */
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.5);
         }
 
         #autotask-btn {
@@ -999,6 +1113,64 @@
             color: white;
             text-shadow: 1px 1px 2px #000;
             font-size: 13.5px;
+        }
+
+        #seer-btn {
+            right: 25px;
+            bottom: 235px;
+            background: radial-gradient(circle, #fde047 40%, #ca8a04 100%);
+            box-shadow: 0 0 25px rgba(253, 224, 71, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.5);
+            color: black;
+            text-shadow: 0px 0px 1px rgba(255, 255, 255, 0.5);
+        }
+        #seer-btn.disabled {
+            filter: grayscale(100%);
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        #spy-sample-btn {
+            right: 120px;
+            bottom: 45px;
+            background: radial-gradient(circle, #06b6d4 40%, #0891b2 100%);
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.5);
+            color: black;
+            text-shadow: 0px 0px 1px rgba(255, 255, 255, 0.5);
+            font-size: 15px;
+        }
+        #spy-sample-btn.disabled {
+            filter: grayscale(100%);
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        #spy-disguise-btn {
+            right: 120px;
+            bottom: 45px;
+            background: radial-gradient(circle, #d946ef 40%, #a21caf 100%);
+            box-shadow: 0 0 25px rgba(217, 70, 239, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.5);
+            color: white;
+            text-shadow: 1px 1px 2px #000;
+            font-size: 13.5px;
+        }
+
+        #spy-cancel-btn {
+            right: 120px;
+            bottom: 45px;
+            background: radial-gradient(circle, #ef4444 40%, #b91c1c 100%);
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.5);
+            color: white;
+            text-shadow: 1px 1px 2px #000;
+            font-size: 14px;
+        }
+
+        #cleanup-btn.disabled {
+            filter: grayscale(100%);
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
         }
 
         /* ----- EMERGENCY MEETING & VOTING UI SYSTEM ----- */
@@ -2131,6 +2303,19 @@
             <h3>SELECT ROLE</h3>
             <button id="close-role-select">✕</button>
         </div>
+        <style>
+        .role-tab-container { display: flex; gap: 10px; margin-bottom: 15px; justify-content: center; }
+        .role-tab { padding: 8px 16px; border: 1px solid #374151; background: #1f2937; color: white; cursor: pointer; border-radius: 4px; transition: 0.2s; }
+        .role-tab:hover { background: #374151; }
+        .role-tab.active { background: #3b82f6; border-color: #60a5fa; }
+        .role-card.hidden { display: none; }
+        </style>
+        <div class="role-tab-container">
+            <button class="role-tab active" onclick="filterRoles('all', this)">All</button>
+            <button class="role-tab" onclick="filterRoles('impostor', this)">Imposter</button>
+            <button class="role-tab" onclick="filterRoles('crewmate', this)">Crewmate</button>
+            <button class="role-tab" onclick="filterRoles('neutral', this)">Neutral</button>
+        </div>
         <div class="role-cards-grid">
             <!-- Crewmate Card -->
             <div class="role-card" id="card-crewmate" onclick="setPlayerRole('crewmate')">
@@ -2162,11 +2347,237 @@
             <!-- Joker Card -->
             <div class="role-card" id="card-joker" onclick="setPlayerRole('joker')">
                 <div class="role-image-container">
-                    <img src="https://static.wikia.nocookie.net/supersus/images/8/8f/Joker.png/revision/latest?cb=20260215085300" alt="Joker" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/b/bf/Joker_2.png/revision/latest?cb=20230823110707" alt="Joker" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
                 </div>
                 <div class="role-title">Joker</div>
                 <div style="font-size: 10px; font-weight: bold; color: #d946ef; margin-bottom: 8px; font-family: monospace; letter-spacing: 1px; text-transform: uppercase;">Neutral</div>
                 <div class="role-desc">Neutral role. Try to stand suspiciously near bodies and vent in public to get voted out and win!</div>
+                <div class="role-status-badge">CURRENT</div>
+            </div>
+            <!-- Seer Card -->
+            <div class="role-card" id="card-seer" onclick="setPlayerRole('seer')">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/8/87/Seer_2.png/revision/latest?cb=20240226060010" alt="Seer" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Seer</div>
+                <div class="role-desc">Check the role of other players. If they stay in your circle for 6s, their role is revealed!</div>
+                <div class="role-status-badge">CURRENT</div>
+            </div>
+            <!-- Agent Card -->
+            <div class="role-card" id="card-agent" onclick="setPlayerRole('agent')">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/f/f3/Agent.png/revision/latest?cb=20240807142426" alt="Agent" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Agent</div>
+                <div class="role-desc">Complete exactly 5 tasks. Once all tasks are completed, permanently reveal all Impostors (red) and Neutrals (violet).</div>
+                <div class="role-status-badge">CURRENT</div>
+            </div>
+            <!-- Engineer Card -->
+            <div class="role-card" id="card-engineer" onclick="setPlayerRole('engineer')">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/d/d8/Engineer.png/revision/latest?cb=20260215112256" alt="Engineer" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Engineer</div>
+                <div class="role-desc">Can use vents (max 10s inside, 20s cooldown). Can use his Sabotage panel to instantly resolve active critical sabotages (up to 3 times per game).</div>
+                <div class="role-status-badge">CURRENT</div>
+            </div>
+            
+            <!-- New Locked Roles -->
+            <div class="role-card role-card-invalid" id="card-guardian">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/f/fd/Guardian.png/revision/latest?cb=20260320092904" alt="Guardian" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Guardian</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-plumber">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/a/af/New_Plumber.png/revision/latest?cb=20230811114747" alt="Plumber" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Plumber</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-hacker">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/0/0b/New_Hacker.png/revision/latest?cb=20230811072554" alt="Hacker" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Hacker</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-scout">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/7/76/New_Scout.png/revision/latest?cb=20230811102917" alt="Scout" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Scout</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-mayor">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/2/2f/Mayor_2.png/revision/latest?cb=20230825065243" alt="Mayor" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Mayor</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-veteran">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/4/4d/Veteran_2.png/revision/latest?cb=20231009065501" alt="Veteran" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Veteran</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-grinch">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/5/53/Grinch_2.png/revision/latest?cb=20230913140301" alt="Grinch" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Grinch</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-baiter">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/b/b8/Trapper.png/revision/latest?cb=20221114044328" alt="Baiter" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Baiter</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-security">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/8/8c/Security.png/revision/latest?cb=20221127060622" alt="Security" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Security</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-time-master">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/6/65/New_Time_Master.png/revision/latest?cb=20230811120319" alt="Time Master" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Time Master</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-swapper">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/7/71/Swapper.png/revision/latest?cb=20221114235404" alt="Swapper" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Swapper</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-warden">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/a/a5/Warden.png/revision/latest?cb=20260323034714" alt="Warden" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Warden</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-samurai">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/0/09/Samurai.png/revision/latest?cb=20221124073140" alt="Samurai" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Samurai</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-whitjack">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/b/b6/Whitejack.png/revision/latest?cb=20230217105022" alt="Whitjack" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Whitjack</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-hunter">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/4/4b/Hunter.png/revision/latest?cb=20230428002748" alt="Hunter" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Hunter</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-magician">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/c/ca/Magician.png/revision/latest?cb=20231030134506" alt="Magician" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Magician</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-lord">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/f/fd/Lord.png/revision/latest?cb=20240423105428" alt="Lord" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Lord</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-nezha">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/a/a5/Nezha.png/revision/latest?cb=20240719072818" alt="Nezha" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Nezha</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-light-warrior">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/2/25/Light_Warrior.png/revision/latest?cb=20241019020233" alt="Light Warrior" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Light Warrior</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-adventurer">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/c/cc/Adventurer.png/revision/latest?cb=20241203053420" alt="Adventurer" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Adventurer</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-archaeologist">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/6/62/Archaelogist.png/revision/latest?cb=20251031131243" alt="Archaeologist" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Archaeologist</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-judge">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/8/8a/Judge.png/revision/latest?cb=20260214000331" alt="Judge" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Judge</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <div class="role-card role-card-invalid" id="card-xiao-yao">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/f/f7/Xiao_Yao.png/revision/latest?cb=20260327101329" alt="Xiao Yao" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Xiao Yao</div>
+                <div class="role-desc">Locked</div>
+            </div>
+            <!-- Detective Card -->
+            <div class="role-card" id="card-detective" onclick="setPlayerRole('detective')">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/7/7f/Detective.png/revision/latest?cb=20260215131814" alt="Detective" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Detective</div>
+                <div class="role-desc">Can track fresh colored footprint dots left behind continuously by players when moving to trace who fled a dead body!</div>
+                <div class="role-status-badge">CURRENT</div>
+            </div>
+            <!-- Doctor Card -->
+            <div class="role-card" id="card-doctor" onclick="setPlayerRole('doctor')">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/6/6c/Doctor.png/revision/latest?cb=20230127095350" alt="Doctor" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Doctor</div>
+                <div class="role-desc">Can drag dead bodies of crewmates back to the MedBay resuscitation room (431, 446) and revive them to normal!</div>
+                <div class="role-status-badge">CURRENT</div>
+            </div>
+            <!-- Spy Card -->
+            <div class="role-card" id="card-spy" onclick="setPlayerRole('spy')">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/0/08/Spy_2.png/revision/latest?cb=20230823110927" alt="Spy" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Spy</div>
+                <div class="role-desc">Can take players' samples nearby and disguise as them to frame them! Cannot use vents.</div>
+                <div class="role-status-badge">CURRENT</div>
+            </div>
+            <!-- Janitor Card -->
+            <div class="role-card" id="card-janitor" onclick="setPlayerRole('janitor')">
+                <div class="role-image-container">
+                    <img src="https://static.wikia.nocookie.net/supersus/images/e/e8/Janitor.png/revision/latest?cb=20241015124532" alt="Janitor" class="role-svg" referrerPolicy="no-referrer" crossorigin="anonymous">
+                </div>
+                <div class="role-title">Janitor</div>
+                <div class="role-desc">Erase the crime scene. Can kill, vent, sabotage. When standing near a dead body, can clean it up (15s cooldown) to hide the crime.</div>
                 <div class="role-status-badge">CURRENT</div>
             </div>
         </div>
@@ -2210,6 +2621,12 @@
     <div id="o2-warning-banner" style="display: none; position: fixed; top: 75px; left: 50%; transform: translateX(-50%); background: rgba(0, 0, 0, 0.88); border: 2.5px solid #ef4444; border-radius: 8px; padding: 12px 24px; z-index: 1005; font-family: 'Segoe UI', Arial, sans-serif; color: #ef4444; text-align: center; font-weight: 900; letter-spacing: 2px; box-shadow: 0 0 25px rgba(239, 68, 68, 0.65); pointer-events: none;">
         <div style="font-size: 18px; margin-bottom: 2px;">💨 O2 DEPLETION TIMER: <span id="o2-countdown" style="font-family: monospace; font-size: 20px;">45</span>s 🚨</div>
         <div style="font-size: 11px; color: #94a3b8; font-weight: normal; letter-spacing: 0.5px; text-transform: uppercase;">Both oxygen consoles must be repaired!</div>
+    </div>
+
+    <!-- Agent Emergency Last Task Warning Banner -->
+    <div id="agent-warning-banner" style="display: none; position: fixed; top: 75px; left: 50%; transform: translateX(-50%); background: rgba(15, 0, 0, 0.93); border: 2.5px solid #ef4444; border-radius: 8px; padding: 12px 24px; z-index: 1005; font-family: 'Segoe UI', Arial, sans-serif; color: #ef4444; text-align: center; font-weight: 900; letter-spacing: 2.5px; box-shadow: 0 0 30px rgba(239, 68, 68, 0.85); pointer-events: none;">
+        <div style="font-size: 18px; margin-bottom: 2px;">🚨 AGENT HAS HIS LAST TASK 🚨</div>
+        <div style="font-size: 11px; color: #fecaca; font-weight: normal; letter-spacing: 0.5px; text-transform: uppercase;">STOP HIM! KILL HIM IMMEDIATELY BEFORE DATA SYNC!</div>
     </div>
 
     <div id="reactor-pad-dialog" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 340px; background: rgba(15, 15, 20, 0.98); border: 4px solid #f59e0b; border-radius: 12px; box-shadow: 0 0 35px rgba(245, 158, 11, 0.5), inset 0 0 15px rgba(0,0,0,0.8); z-index: 1060; padding: 20px; font-family: 'Segoe UI', Arial, sans-serif; color: #fff; text-align: center; box-sizing: border-box; user-select: none;">
@@ -2341,9 +2758,20 @@
     <div id="use-btn">USE</div>
 
     <div id="kill-btn" class="imp-btn">KILL</div>
+    <div id="seer-btn" class="imp-btn" onclick="triggerSeer()">SEE</div>
     <div id="vent-btn" class="imp-btn">VENT</div>
     <div id="sabotage-btn" class="imp-btn">SABOTAGE</div>
+    <div id="cleanup-btn" class="imp-btn" style="display: none; right: 25px; bottom: 330px; background: linear-gradient(135deg, #1e293b, #0f172a); border: 2.5px solid #475569; box-shadow: 0 5px 15px rgba(0,0,0,0.6); color: white;">CLEANUP</div>
     <div id="report-btn">REPORT</div>
+    
+    <!-- Doctor controls HUD buttons -->
+    <div id="doctor-move-btn" class="doctor-btn">MOVE</div>
+    <div id="doctor-heal-btn" class="doctor-btn">HEAL</div>
+
+    <!-- Spy controls HUD buttons -->
+    <div id="spy-sample-btn" class="imp-btn" style="display: none;">SAMPLE</div>
+    <div id="spy-disguise-btn" class="imp-btn" onclick="startSpyDisguise()" style="display: none;">DISGUISE</div>
+    <div id="spy-cancel-btn" class="imp-btn" onclick="cancelSpyDisguise()" style="display: none;">CANCEL</div>
 
     <!-- Persistent Top Restart Button -->
     <button id="restart-btn">🔄 RESTART</button>
@@ -2557,6 +2985,29 @@ let keys = {}, joystick = { active: false, ox: 0, oy: 0, x: 0, y: 0, ang: 0, f: 
 let totalTasks = 18, completedTasks = 0;
 let deadBodies = [];
 
+// --- SEER STATE ---
+let seerActive = false;
+let seerCheckingTargetId = null;
+let seerCheckTimer = 0;
+let seerOnCooldown = false;
+let seerRadius = 150;
+
+// --- AGENT STATE ---
+let agentAlertTriggered = false;
+
+// --- DETECTIVE STATE ---
+let footprints = [];                          // Array of footprint objects left continuously by moving players
+
+// --- ENGINEER STATE ---
+let engineerVentTimeInVent = 0;              // Accumulated time inside the vent (seconds)
+let engineerVentCooldown = 0;                 // Venting cooldown timer (seconds)
+let engineerSabotageFixesRemaining = 3;       // 3 instant sabotage fix charges per game
+
+// --- DOCTOR STATE ---
+let revivalEffectTimer = 0;
+let revivalEffectX = 0;
+let revivalEffectY = 0;
+
 // --- SABOTAGE SYSTEM CONSTANTS & STATE ---
 const SABOTAGE_DOORS = {
     cafeteria: [
@@ -2731,6 +3182,9 @@ function getRoomNameByVentId(id) {
 
 let killCooldownTimer = 0;
 const KILL_COOLDOWN_MAX = 20;
+
+let janitorCooldownTimer = 0;
+const JANITOR_COOLDOWN_MAX = 15;
 
 const CREWMATES = [
     { id: 0, name: 'You', color: '#c51111', isPlayer: true, x: 0, y: 0, facing: 1, anim: 0, isMoving: false, tasks: [], currentTaskIdx: 0, taskTimer: 0, role: '', isDead: false, innocentPoints: 0, suspicionPoints: 0, trustLevel: 50 },
@@ -3024,12 +3478,21 @@ function startCinematics() {
             crewmate: 'https://static.wikia.nocookie.net/supersus/images/1/14/Spacecrew.png/revision/latest?cb=20260214141805',
             sheriff: 'https://static.wikia.nocookie.net/supersus/images/3/3e/Sheriff.png/revision/latest?cb=20260215085100',
             impostor: 'https://static.wikia.nocookie.net/supersus/images/5/5f/Impostor.png/revision/latest?cb=20230814080418',
-            joker: 'https://static.wikia.nocookie.net/supersus/images/8/8f/Joker.png/revision/latest?cb=20260215085300'
+            joker: 'https://static.wikia.nocookie.net/supersus/images/b/bf/Joker_2.png/revision/latest?cb=20230823110707',
+            seer: 'https://static.wikia.nocookie.net/supersus/images/8/87/Seer_2.png/revision/latest?cb=20240226060010',
+            agent: 'https://static.wikia.nocookie.net/supersus/images/f/f3/Agent.png/revision/latest?cb=20240807142426',
+            engineer: 'https://static.wikia.nocookie.net/supersus/images/d/d8/Engineer.png/revision/latest?cb=20260215112256',
+            detective: 'https://static.wikia.nocookie.net/supersus/images/7/7f/Detective.png/revision/latest?cb=20260215131814',
+            doctor: 'https://static.wikia.nocookie.net/supersus/images/6/6c/Doctor.png/revision/latest?cb=20230127095350',
+            spy: 'https://static.wikia.nocookie.net/supersus/images/0/08/Spy_2.png/revision/latest?cb=20230823110927',
+            janitor: 'https://static.wikia.nocookie.net/supersus/images/e/e8/Janitor.png/revision/latest?cb=20241015124532'
         };
         
+        const roleKeys = Object.keys(images);
+        
         for (let i = 0; i < totalCards; i++) {
-            let cardRole = i === targetIdx ? player.role : (Math.random() < 0.35 ? 'crewmate' : (Math.random() < 0.55 ? 'impostor' : (Math.random() < 0.8 ? 'sheriff' : 'joker')));
-            const imgUrl = images[cardRole];
+            let cardRole = i === targetIdx ? player.role : roleKeys[Math.floor(Math.random() * roleKeys.length)];
+            const imgUrl = images[cardRole] || images.crewmate;
             
             const card = document.createElement('div');
             card.id = `lot-card-${i}`;
@@ -3092,11 +3555,46 @@ function startCinematics() {
                     border = '#f59e0b';
                     shadow = '0 0 25px rgba(245, 158, 11, 0.6)';
                     color = '#f59e0b';
+                } else if (player.role === 'seer') {
+                    bg = 'rgba(253, 224, 71, 0.12)';
+                    border = '#fde047';
+                    shadow = '0 0 25px rgba(253, 224, 71, 0.6)';
+                    color = '#fde047';
                 } else if (player.role === 'joker') {
                     bg = 'rgba(217, 70, 239, 0.12)';
                     border = '#d946ef';
                     shadow = '0 0 25px rgba(217, 70, 239, 0.6)';
                     color = '#d946ef';
+                } else if (player.role === 'agent') {
+                    bg = 'rgba(21, 128, 61, 0.12)';
+                    border = '#15803d';
+                    shadow = '0 0 25px rgba(21, 128, 61, 0.6)';
+                    color = '#22c55e';
+                } else if (player.role === 'engineer') {
+                    bg = 'rgba(16, 185, 129, 0.12)';
+                    border = '#10b981';
+                    shadow = '0 0 25px rgba(16, 185, 129, 0.6)';
+                    color = '#10b981';
+                } else if (player.role === 'detective') {
+                    bg = 'rgba(129, 140, 248, 0.12)';
+                    border = '#818cf8';
+                    shadow = '0 0 25px rgba(129, 140, 248, 0.6)';
+                    color = '#818cf8';
+                } else if (player.role === 'doctor') {
+                    bg = 'rgba(16, 185, 129, 0.12)';
+                    border = '#10b981';
+                    shadow = '0 0 25px rgba(16, 185, 129, 0.6)';
+                    color = '#10b981';
+                } else if (player.role === 'spy') {
+                    bg = 'rgba(225, 29, 72, 0.12)';
+                    border = '#e11d48';
+                    shadow = '0 0 25px rgba(225, 29, 72, 0.6)';
+                    color = '#e11d48';
+                } else if (player.role === 'janitor') {
+                    bg = 'rgba(71, 85, 105, 0.12)';
+                    border = '#475569';
+                    shadow = '0 0 25px rgba(71, 85, 105, 0.6)';
+                    color = '#475569';
                 } else {
                     bg = 'rgba(37, 99, 235, 0.12)';
                     border = '#2563eb';
@@ -3182,6 +3680,23 @@ function startCinematics() {
                     document.getElementById('autotask-btn').style.display = 'flex';
                     killCooldownTimer = 10;
                     document.querySelector('.task-label').innerText = "CREW TASK COMPLETION";
+                } else if (player.role === 'seer') {
+                    revealTitle.innerText = "YOU ARE SEER";
+                    revealTitle.style.color = '#fde047';
+                    revealTitle.style.setProperty('--reveal-glow-color', 'rgba(253, 224, 71, 0.7)');
+                    revealDesc.innerText = "Check others' roles. Target must stay in circle for 6s! Resets each meeting.";
+                    revealDesc.style.color = '#fef08a';
+                    
+                    document.getElementById('spotlight-beam').style.background = 'linear-gradient(to bottom, rgba(253, 224, 71, 0.15) 0%, rgba(253, 224, 71, 0.01) 90%)';
+                    
+                    document.getElementById('kill-btn').style.display = 'none';
+                    document.getElementById('seer-btn').style.display = 'flex';
+                    document.getElementById('vent-btn').style.display = 'none';
+                    document.getElementById('sabotage-btn').style.display = 'none';
+                    document.getElementById('autotask-btn').style.display = 'flex';
+                    document.querySelector('.task-label').innerText = "CREW TASK COMPLETION";
+                    seerActive = false;
+                    seerCheckingTargetId = null;
                 } else if (player.role === 'joker') {
                     revealTitle.innerText = "YOU ARE JOKER";
                     revealTitle.style.color = '#d946ef';
@@ -3196,6 +3711,107 @@ function startCinematics() {
                     document.getElementById('vent-btn').style.display = 'flex';
                     document.getElementById('sabotage-btn').style.display = 'none';
                     document.getElementById('autotask-btn').style.display = 'flex';
+                    document.querySelector('.task-label').innerText = "FAKE TASKS";
+                } else if (player.role === 'agent') {
+                    revealTitle.innerText = "YOU ARE AGENT";
+                    revealTitle.style.color = '#15803d';
+                    revealTitle.style.setProperty('--reveal-glow-color', 'rgba(21, 128, 61, 0.7)');
+                    revealDesc.innerText = "Finish all your tasks to reveal the position of Impostors (red) and Neutrals (violet) using tracking arrows!";
+                    revealDesc.style.color = '#d1fae5';
+                    
+                    document.getElementById('spotlight-beam').style.background = 'linear-gradient(to bottom, rgba(21, 128, 61, 0.15) 0%, rgba(21, 128, 61, 0.01) 90%)';
+                    
+                    // Agent UI settings
+                    document.getElementById('kill-btn').style.display = 'none';
+                    document.getElementById('seer-btn').style.display = 'none';
+                    document.getElementById('vent-btn').style.display = 'none';
+                    document.getElementById('sabotage-btn').style.display = 'none';
+                    document.getElementById('autotask-btn').style.display = 'flex';
+                    document.querySelector('.task-label').innerText = "CREW TASK COMPLETION";
+                } else if (player.role === 'engineer') {
+                    revealTitle.innerText = "YOU ARE ENGINEER";
+                    revealTitle.style.color = '#10b981';
+                    revealTitle.style.setProperty('--reveal-glow-color', 'rgba(16, 185, 129, 0.7)');
+                    revealDesc.innerText = "Vent through structural pathways and access the Terminal to instantly resolve active critical sabotages (3 charges)!";
+                    revealDesc.style.color = '#d1fae5';
+                    
+                    document.getElementById('spotlight-beam').style.background = 'linear-gradient(to bottom, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.01) 90%)';
+                    
+                    // Engineer UI settings
+                    document.getElementById('kill-btn').style.display = 'none';
+                    document.getElementById('seer-btn').style.display = 'none';
+                    document.getElementById('vent-btn').style.display = 'flex';
+                    document.getElementById('sabotage-btn').style.display = 'flex';
+                    document.getElementById('autotask-btn').style.display = 'flex';
+                    document.querySelector('.task-label').innerText = "CREW TASK COMPLETION";
+                } else if (player.role === 'detective') {
+                    revealTitle.innerText = "YOU ARE DETECTIVE";
+                    revealTitle.style.color = '#818cf8';
+                    revealTitle.style.setProperty('--reveal-glow-color', 'rgba(129, 140, 248, 0.7)');
+                    revealDesc.innerText = "Track matching footprint dots left behind by players to discover where they fled after a kill!";
+                    revealDesc.style.color = '#e0e7ff';
+                    
+                    document.getElementById('spotlight-beam').style.background = 'linear-gradient(to bottom, rgba(129, 140, 248, 0.15) 0%, rgba(129, 140, 248, 0.01) 90%)';
+                    
+                    // Detective UI settings
+                    document.getElementById('kill-btn').style.display = 'none';
+                    document.getElementById('seer-btn').style.display = 'none';
+                    document.getElementById('vent-btn').style.display = 'none';
+                    document.getElementById('sabotage-btn').style.display = 'none';
+                    document.getElementById('autotask-btn').style.display = 'flex';
+                    document.querySelector('.task-label').innerText = "CREW TASK COMPLETION";
+                } else if (player.role === 'doctor') {
+                    revealTitle.innerText = "YOU ARE DOCTOR";
+                    revealTitle.style.color = '#10b981';
+                    revealTitle.style.setProperty('--reveal-glow-color', 'rgba(16, 185, 129, 0.7)');
+                    revealDesc.innerText = "Drag dead bodies back to the MedBay resuscitation room (431, 446) and revive your fellow crewmates!";
+                    revealDesc.style.color = '#d1fae5';
+                    
+                    document.getElementById('spotlight-beam').style.background = 'linear-gradient(to bottom, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.01) 90%)';
+                    
+                    // Doctor UI settings
+                    document.getElementById('kill-btn').style.display = 'none';
+                    document.getElementById('seer-btn').style.display = 'none';
+                    document.getElementById('vent-btn').style.display = 'none';
+                    document.getElementById('sabotage-btn').style.display = 'none';
+                    document.getElementById('autotask-btn').style.display = 'flex';
+                    document.querySelector('.task-label').innerText = "CREW TASK COMPLETION";
+                } else if (player.role === 'spy') {
+                    revealTitle.innerText = "YOU ARE SPY";
+                    revealTitle.style.color = '#e11d48';
+                    revealTitle.style.setProperty('--reveal-glow-color', 'rgba(225, 29, 72, 0.7)');
+                    revealDesc.innerText = "Disguise as anyone to frame them! Click sample to copy someone, disguise, and eliminate targets.";
+                    revealDesc.style.color = '#ffe4e6';
+                    
+                    document.getElementById('spotlight-beam').style.background = 'linear-gradient(to bottom, rgba(225, 29, 72, 0.15) 0%, rgba(225, 29, 72, 0.01) 90%)';
+                    
+                    // Spy UI settings
+                    document.getElementById('kill-btn').style.display = 'flex';
+                    document.getElementById('seer-btn').style.display = 'none';
+                    document.getElementById('vent-btn').style.display = 'none'; // Spy cannot vent
+                    document.getElementById('sabotage-btn').style.display = 'flex';
+                    document.getElementById('autotask-btn').style.display = 'none';
+                    document.getElementById('cleanup-btn').style.display = 'none';
+                    killCooldownTimer = KILL_COOLDOWN_MAX;
+                    document.querySelector('.task-label').innerText = "FAKE TASKS";
+                } else if (player.role === 'janitor') {
+                    revealTitle.innerText = "YOU ARE JANITOR";
+                    revealTitle.style.color = '#475569';
+                    revealTitle.style.setProperty('--reveal-glow-color', 'rgba(71, 85, 105, 0.7)');
+                    revealDesc.innerText = "Erase the crime scene. You can clean up dead bodies.";
+                    revealDesc.style.color = '#f1f5f9';
+                    
+                    document.getElementById('spotlight-beam').style.background = 'linear-gradient(to bottom, rgba(71, 85, 105, 0.15) 0%, rgba(71, 85, 105, 0.01) 90%)';
+                    
+                    // Janitor UI settings
+                    document.getElementById('kill-btn').style.display = 'flex';
+                    document.getElementById('seer-btn').style.display = 'none';
+                    document.getElementById('vent-btn').style.display = 'flex';
+                    document.getElementById('sabotage-btn').style.display = 'flex';
+                    document.getElementById('autotask-btn').style.display = 'none';
+                    document.getElementById('cleanup-btn').style.display = 'flex';
+                    killCooldownTimer = KILL_COOLDOWN_MAX;
+                    janitorCooldownTimer = 15;
                     document.querySelector('.task-label').innerText = "FAKE TASKS";
                 } else {
                     revealTitle.innerText = "YOU ARE CREWMATE";
@@ -3886,6 +4502,16 @@ function startVotingPhase(newPhase) {
                 
                 votingSessionActive = false;
                 votingPhase = 'none';
+                
+                // Reset Seer ability usage after voting
+                seerOnCooldown = false;
+                if (player.role === 'seer' && !player.isDead) {
+                    let dbtn = document.getElementById('seer-btn');
+                    if (dbtn) {
+                        dbtn.classList.remove('disabled');
+                        dbtn.innerHTML = "SEE";
+                    }
+                }
             } else {
                 if (timerText) {
                     timerText.innerText = `RESULTS REVEAL: ${phaseTimer}s`;
@@ -4384,6 +5010,10 @@ function compileVotingResults() {
             resultsStatusText = `${resultsEjectedPerson.name} was ejected.`;
             if (resultsEjectedPerson.role === 'impostor') {
                 resultsSubTextText = "They were an Impostor.";
+            } else if (resultsEjectedPerson.role === 'spy') {
+                resultsSubTextText = "They were a Spy.";
+            } else if (resultsEjectedPerson.role === 'janitor') {
+                resultsSubTextText = "They were a Janitor.";
             } else if (resultsEjectedPerson.role === 'joker') {
                 resultsSubTextText = "They were the Joker!";
             } else if (resultsEjectedPerson.role === 'sheriff') {
@@ -4416,14 +5046,14 @@ function launchEjectionScreen(ejected, resultTitle, resultRole) {
         const sub = document.getElementById('ejection-subtext');
         
         // Count surviving impostors
-        let remainingImps = CREWMATES.filter(c => c.role === 'impostor' && !c.isDead && (ejected ? c.id !== ejected.id : true)).length;
+        let remainingImps = CREWMATES.filter(c => (c.role === 'impostor' || c.role === 'spy' || c.role === 'janitor') && !c.isDead && (ejected ? c.id !== ejected.id : true)).length;
         let remainsText = `\n\n(${remainingImps} Impostor${remainingImps === 1 ? '' : 's'} remain.)`;
-        
+
         if (ejected && ejected.role === 'joker') {
             resultRole = "They were the Joker!";
             remainsText = "\n\n(The Joker has pranked everyone!)";
         }
-        
+
         sub.innerText = resultRole + remainsText;
         sub.style.opacity = '1';
 
@@ -4440,6 +5070,11 @@ function launchEjectionScreen(ejected, resultTitle, resultRole) {
 
             votingSessionActive = false;
             screen.style.opacity = '0';
+            
+            // Reset Detective bot tracking state when meeting ends
+            CREWMATES.forEach(c => {
+                c.trackedSuspectId = null;
+            });
             
             setTimeout(() => {
                 screen.style.display = 'none';
@@ -4812,7 +5447,26 @@ function setupChatForMeeting() {
         botReplyTimeouts.push(repTimeout);
     }
 
-    // 2. Clueless bots asking "Where?" or "Who?" (Circumstance D)
+    // 2. Seer bot broadcasting knowledge
+    aliveBots.filter(b => b.role === 'seer' && b.knownRoles).forEach((seerBot, idx) => {
+        Object.entries(seerBot.knownRoles).forEach(([targetId, role]) => {
+            const targetCrew = CREWMATES.find(c => c.id === parseInt(targetId));
+            if (targetCrew && !targetCrew.isDead) { // if they are alive
+                let theTimeout = setTimeout(() => {
+                    let roleStr = role.toUpperCase();
+                    let msg = `I checked ${targetCrew.name}'s role with my Seer ability! They are ${roleStr}!`;
+                    if (role === 'impostor') {
+                        msg += ` VOTE THEM OUT NOW!`;
+                        currentMeetingContext.accusedBy[targetCrew.id] = seerBot.id;
+                    }
+                    appendChatMessage(seerBot.id, msg);
+                }, 4500 + idx * 800);
+                botReplyTimeouts.push(theTimeout);
+            }
+        });
+    });
+
+    // 3. Clueless bots asking "Where?" or "Who?" (Circumstance D)
     const cluelessQueryTimeout1 = setTimeout(() => {
         const cluelessBots = aliveBots.filter(b => 
             b.id !== currentMeetingContext.reporterId && 
@@ -4848,6 +5502,31 @@ function setupChatForMeeting() {
         }
     }, 6800);
     botReplyTimeouts.push(cluelessQueryTimeout2);
+
+    // -- DR. REVIVED CREWMATES HARD ACCUSATIONS --
+    CREWMATES.forEach(c => {
+        if (!c.isPlayer && !c.isDead && c.isRevived && c.killerToAccuse !== undefined && c.killerToAccuse !== null) {
+            const revivedTimeout = setTimeout(() => {
+                const killerCh = CREWMATES.find(k => k.id === c.killerToAccuse);
+                if (killerCh && !killerCh.isDead) {
+                    const msg = `🚨 I WAS REVIVED BY THE DOCTOR! I know exactly who killed me: IT WAS ${killerCh.name.toUpperCase()}! VOTE ${killerCh.name.toUpperCase()} NOW!`;
+                    appendChatMessage(c.id, msg);
+                    
+                    currentMeetingContext.accusedBy[killerCh.id] = c.id;
+                    
+                    if (killerCh.id !== 0 && !killerCh.isPlayer && !killerCh.isDead) {
+                        const defTime = setTimeout(() => {
+                            const defMsg = `No way! They must be malfunctioning after being dead, or Doctor revived them wrong. I was in Shields doing tasks!`;
+                            appendChatMessage(killerCh.id, defMsg);
+                            currentMeetingContext.accusedBy[c.id] = killerCh.id;
+                        }, 1800);
+                        botReplyTimeouts.push(defTime);
+                    }
+                }
+            }, 3000);
+            botReplyTimeouts.push(revivedTimeout);
+        }
+    });
 
     // 3. Eye-Witnesses Hard Accusing (Circumstance B)
     const eyeWitnesses = aliveBots.filter(b => 
@@ -4906,11 +5585,17 @@ function setupChatForMeeting() {
             const info = clues[clueBot.id];
             const suspect = CREWMATES.find(c => c.id === info.suspectId);
             if (suspect && !suspect.isDead) {
-                const choices = [
-                    `I saw ${suspect.name} walking away from ${info.room} just now.`,
-                    `${suspect.name} was lurking near ${info.room}, kinda sus.`
-                ];
-                const msg = choices[Math.floor(Math.random() * choices.length)];
+                let msg = "";
+                if (info.isDetectiveFootprintTrack) {
+                    msg = `🕵️‍♂️ My Detective scans found fresh footprints matching ${suspect.name} right next to the body in ${info.room}! It has to be them!`;
+                    currentMeetingContext.accusedBy[suspect.id] = clueBot.id;
+                } else {
+                    const choices = [
+                        `I saw ${suspect.name} walking away from ${info.room} just now.`,
+                        `${suspect.name} was lurking near ${info.room}, kinda sus.`
+                    ];
+                    msg = choices[Math.floor(Math.random() * choices.length)];
+                }
                 appendChatMessage(clueBot.id, msg);
             }
         }, 12000 + (index * 2000));
@@ -4943,6 +5628,7 @@ function resetGame() {
     document.getElementById('map-dialog').style.display = 'none';
     document.getElementById('role-select-dialog').style.display = 'none';
     document.getElementById('role-select-btn').style.display = 'none';
+    document.getElementById('cleanup-btn').style.display = 'none';
     const miniMapTasksContainer = document.getElementById('mini-map-tasks-container');
     if (miniMapTasksContainer) {
         miniMapTasksContainer.innerHTML = '';
@@ -5013,6 +5699,41 @@ function resetGame() {
     autoTaskState.active = false;
     autoTaskState.path = [];
     
+    seerActive = false;
+    seerCheckingTargetId = null;
+    seerCheckTimer = 0;
+    seerOnCooldown = false;
+    let sbtn = document.getElementById('seer-btn');
+    if (sbtn) {
+        sbtn.classList.remove('disabled');
+        sbtn.innerHTML = "SEE";
+    }
+    
+    // Reset Agent state elements
+    agentAlertTriggered = false;
+    const agentWarnBanner = document.getElementById('agent-warning-banner');
+    if (agentWarnBanner) agentWarnBanner.style.display = 'none';
+    
+    // Reset Engineer state elements
+    engineerVentTimeInVent = 0;
+    engineerVentCooldown = 0;
+    engineerSabotageFixesRemaining = 3;
+    
+    // Reset Detective state elements
+    footprints = [];
+    
+    // Reset Doctor state elements
+    revivalEffectTimer = 0;
+    revivalEffectX = 0;
+    revivalEffectY = 0;
+    CREWMATES.forEach(c => {
+        c.draggingBodyId = null;
+        c.isRevived = false;
+        c.killerToAccuse = null;
+        c.urgentMeetingTarget = false;
+        c.healTimer = 0;
+    });
+    
     // Reset splash screen settings and lineup
     document.getElementById('lineup-container').innerHTML = '';
     const overlay = document.getElementById('splash-overlay');
@@ -5025,48 +5746,52 @@ function resetGame() {
     document.getElementById('role-reveal-screen').style.display = 'none';
     document.getElementById('lottery-track').innerHTML = '';
     
-    // Assign 2 Impostors randomly across all 10 crewmates (Id 0 to 9)
+    // Assign roles randomly and equally
     totalTasks = 0;
     CREWMATES.forEach(c => c.role = 'crewmate');
     
-    // Always make player (Id 0) an impostor if possible, or give high chance
-    if (Math.random() < 0.8) {
-        CREWMATES[0].role = 'impostor';
-    }
-
-    let impIds = [];
-    if (CREWMATES[0].role === 'impostor') {
-        impIds.push(0);
+    // Choose player's role from the 11 possible roles with exact equal chance
+    const playerRoles = ['impostor', 'sheriff', 'joker', 'seer', 'crewmate', 'agent', 'engineer', 'detective', 'doctor', 'spy', 'janitor'];
+    const selectedPlayerRole = playerRoles[Math.floor(Math.random() * playerRoles.length)];
+    CREWMATES[0].role = selectedPlayerRole;
+    
+    // Determine the needed roles for the 9 bots to maintain balanced game metrics
+    let botRoles = [];
+    if (selectedPlayerRole === 'impostor') {
+        botRoles = ['spy', 'sheriff', 'joker', 'seer', 'agent', 'engineer', 'detective', 'doctor', 'crewmate'];
+    } else if (selectedPlayerRole === 'spy') {
+        botRoles = ['impostor', 'sheriff', 'joker', 'seer', 'agent', 'engineer', 'detective', 'doctor', 'crewmate'];
+    } else if (selectedPlayerRole === 'janitor') {
+        botRoles = ['impostor', 'sheriff', 'joker', 'seer', 'agent', 'engineer', 'detective', 'doctor', 'crewmate'];
+    } else if (selectedPlayerRole === 'sheriff') {
+        botRoles = ['impostor', 'janitor', 'joker', 'seer', 'agent', 'engineer', 'detective', 'doctor', 'crewmate'];
+    } else if (selectedPlayerRole === 'joker') {
+        botRoles = ['impostor', 'janitor', 'sheriff', 'seer', 'agent', 'engineer', 'detective', 'doctor', 'crewmate'];
+    } else if (selectedPlayerRole === 'seer') {
+        botRoles = ['impostor', 'janitor', 'sheriff', 'joker', 'agent', 'engineer', 'detective', 'doctor', 'crewmate'];
+    } else if (selectedPlayerRole === 'agent') {
+        botRoles = ['impostor', 'janitor', 'sheriff', 'joker', 'seer', 'engineer', 'detective', 'doctor', 'crewmate'];
+    } else if (selectedPlayerRole === 'engineer') {
+        botRoles = ['impostor', 'janitor', 'sheriff', 'joker', 'seer', 'agent', 'detective', 'doctor', 'crewmate'];
+    } else if (selectedPlayerRole === 'detective') {
+        botRoles = ['impostor', 'janitor', 'sheriff', 'joker', 'seer', 'agent', 'engineer', 'doctor', 'crewmate'];
+    } else if (selectedPlayerRole === 'doctor') {
+        botRoles = ['impostor', 'janitor', 'sheriff', 'joker', 'seer', 'agent', 'engineer', 'detective', 'crewmate'];
+    } else { // crewmate
+        botRoles = ['impostor', 'janitor', 'sheriff', 'joker', 'seer', 'agent', 'engineer', 'detective', 'doctor'];
     }
     
-    while (impIds.length < 2) {
-        let r = Math.floor(Math.random() * CREWMATES.length);
-        if (!impIds.includes(r)) impIds.push(r);
+    // Fisher-Yates shuffle of the bot pool
+    for (let i = botRoles.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = botRoles[i];
+        botRoles[i] = botRoles[j];
+        botRoles[j] = temp;
     }
-    impIds.forEach(id => CREWMATES[id].role = 'impostor');
-
-    // Assign 1 Sheriff randomly among non-impostors
-    let availableForSheriff = [];
-    for (let i = 0; i < CREWMATES.length; i++) {
-        if (!impIds.includes(i)) {
-            availableForSheriff.push(i);
-        }
-    }
-    if (availableForSheriff.length > 0) {
-        let sheriffId = availableForSheriff[Math.floor(Math.random() * availableForSheriff.length)];
-        CREWMATES[sheriffId].role = 'sheriff';
-    }
-
-    // Assign 1 Joker randomly among remaining non-impostor and non-sheriff members
-    let availableForJoker = [];
-    for (let i = 0; i < CREWMATES.length; i++) {
-        if (CREWMATES[i].role !== 'impostor' && CREWMATES[i].role !== 'sheriff') {
-            availableForJoker.push(i);
-        }
-    }
-    if (availableForJoker.length > 0) {
-        let jokerId = availableForJoker[Math.floor(Math.random() * availableForJoker.length)];
-        CREWMATES[jokerId].role = 'joker';
+    
+    // Distribute roles to remaining characters
+    for (let i = 1; i < CREWMATES.length; i++) {
+        CREWMATES[i].role = botRoles[i - 1];
     }
     
     // Initialize player venting animation properties
@@ -5087,13 +5812,14 @@ function resetGame() {
         
         let pool = [...TASK_LOCATIONS];
         c.tasks = [];
-        for (let i = 0; i < 4; i++) {
+        let numTasks = (c.role === 'agent') ? 5 : 4;
+        for (let i = 0; i < numTasks; i++) {
             let rIdx = Math.floor(Math.random() * pool.length);
             c.tasks.push(pool.splice(rIdx, 1)[0]);
         }
         
-        if (c.role === 'crewmate' || c.role === 'sheriff') {
-            totalTasks += 4;
+        if (c.role === 'crewmate' || c.role === 'sheriff' || c.role === 'seer' || c.role === 'agent' || c.role === 'engineer' || c.role === 'detective') {
+            totalTasks += numTasks;
         }
         
         c.path = [];
@@ -5108,6 +5834,13 @@ function resetGame() {
         c.speechText = "";
         c.ventCooldown = 0;
         c.killCooldown = 12000 + Math.random() * 8000; // Random initial cooldown
+        c.discoveredRole = null;
+        c.knownRoles = null;
+        c.seerCooldown = 0;
+        c.checkProgress = 0;
+        c.trackedSuspectId = null;
+        c.lastFpX = undefined;
+        c.lastFpY = undefined;
     });
     
     // Position camera near player
@@ -5171,6 +5904,18 @@ function triggerEndScreen(title, reasonText) {
         } else if (c.role === 'joker') {
             roleTag = " (JOKER)";
             roleColor = "#d946ef";
+        } else if (c.role === 'seer') {
+            roleTag = " (SEER)";
+            roleColor = "#10b981";
+        } else if (c.role === 'agent') {
+            roleTag = " (AGENT)";
+            roleColor = "#06b6d4";
+        } else if (c.role === 'engineer') {
+            roleTag = " (ENGINEER)";
+            roleColor = "#f59e0b";
+        } else if (c.role === 'detective') {
+            roleTag = " (DETECTIVE)";
+            roleColor = "#818cf8";
         } else {
             roleTag = " (CREWMATE)";
             roleColor = "#3d9aff";
@@ -5207,18 +5952,32 @@ function checkWinConditions() {
     let aliveImps = 0;
     CREWMATES.forEach(c => {
         if (!c.isDead) {
-            if (c.role === 'impostor') {
+            if (c.role === 'impostor' || c.role === 'spy' || c.role === 'janitor') {
                 aliveImps++;
-            } else if (c.role === 'crewmate' || c.role === 'sheriff') {
+            } else if (c.role !== 'joker') { // All roles except Impostor/Spy/Janitor and Neutral Joker are crew-aligned
                 aliveCrew++;
             }
         }
     });
     
-    if (aliveCrew <= aliveImps) {
-        triggerEndScreen("IMPOSTORS WIN", "all-killed");
-    } else if (aliveImps === 0) {
+    // If 2 imposters die then crew win
+    if (aliveImps === 0) {
         triggerEndScreen("CREWMATES WIN", "all-imps-dead");
+        return;
+    }
+    
+    // If there is 2 imposter then if member alive 1 then imposter win or if 2 imposter then if 2 member alive then imposter win.
+    // If there is 1 imposter, then if 1 crew member is alive then imposter win.
+    if (aliveImps === 2) {
+        if (aliveCrew <= 2) {
+            triggerEndScreen("IMPOSTORS WIN", "all-killed");
+            return;
+        }
+    } else if (aliveImps === 1) {
+        if (aliveCrew <= 1) {
+            triggerEndScreen("IMPOSTORS WIN", "all-killed");
+            return;
+        }
     }
 }
 
@@ -5316,7 +6075,7 @@ function updateBots(dt) {
     let botHoldingLower = false;
     
     // Decrement player kill cooldown if applicable
-    if ((player.role === 'impostor' || player.role === 'sheriff') && killCooldownTimer > 0) {
+    if ((player.role === 'impostor' || player.role === 'sheriff' || player.role === 'spy' || player.role === 'janitor') && killCooldownTimer > 0) {
         killCooldownTimer -= dt / 1000;
         if (killCooldownTimer < 0) killCooldownTimer = 0;
         let killBtn = document.getElementById('kill-btn');
@@ -5329,11 +6088,190 @@ function updateBots(dt) {
         }
     }
 
+    if (player.role === 'janitor') {
+        if (janitorCooldownTimer > 0) {
+            janitorCooldownTimer -= dt / 1000;
+            if (janitorCooldownTimer < 0) janitorCooldownTimer = 0;
+        }
+
+        let cleanupBtn = document.getElementById('cleanup-btn');
+        if (cleanupBtn) {
+            let clBody = deadBodies.find(b => Math.hypot(b.x - player.x, b.y - player.y) < 150);
+            if (!clBody) {
+                cleanupBtn.classList.add('disabled');
+                cleanupBtn.innerHTML = "CLEANUP";
+            } else if (janitorCooldownTimer > 0) {
+                cleanupBtn.classList.add('disabled');
+                cleanupBtn.innerHTML = Math.ceil(janitorCooldownTimer);
+            } else {
+                cleanupBtn.classList.remove('disabled');
+                cleanupBtn.innerHTML = "CLEANUP";
+            }
+        }
+    }
+
     CREWMATES.forEach(bot => {
         if (bot.isPlayer) return;
 
         // Dead impostor ghosts are entirely inactive and cannot perform actions or interact
         if (bot.isDead && bot.role === 'impostor') return;
+
+        // --- DOCTOR & REVIVED BOTS ARTIFICIAL INTELLIGENCE OVERRIDES ---
+        
+        // 1. Revived Bot Urgent Meeting emergency runner
+        if (!bot.isDead && bot.urgentMeetingTarget) {
+            const targetX = 0.54 * mapW;
+            const targetY = 0.28 * mapH;
+            if (bot.targetTaskName !== 'ALARM_EMERGENCY') {
+                bot.path = findAPath(bot.x, bot.y, targetX, targetY);
+                bot.targetTaskName = 'ALARM_EMERGENCY';
+                if (bot.path && bot.path.length > 1) {
+                    bot.path.shift();
+                }
+            }
+            
+            const dist = Math.hypot(targetX - bot.x, targetY - bot.y);
+            if (dist < 50) {
+                bot.urgentMeetingTarget = false;
+                bot.isMoving = false;
+                bot.path = [];
+                bot.speechText = "";
+                
+                // Prioritize meeting context reporter setting
+                currentMeetingContext = {
+                    type: 'meeting',
+                    reporterId: bot.id,
+                    victimId: null,
+                    bodyRoom: "Cafeteria",
+                    suspects: {},
+                    clues: {},
+                    accusedBy: {},
+                    botDefended: {}
+                };
+                triggerEmergencyMeeting(bot);
+                return;
+            }
+            
+            if (bot.path && bot.path.length > 0) {
+                const nextWp = bot.path[0];
+                const dx = nextWp.x - bot.x;
+                const dy = nextWp.y - bot.y;
+                const distToWp = Math.hypot(dx, dy);
+                if (distToWp < 18) {
+                    bot.path.shift();
+                } else {
+                    const angle = Math.atan2(dy, dx);
+                    const vx = Math.cos(angle);
+                    const vy = Math.sin(angle);
+                    bot.isMoving = true;
+                    bot.facing = vx > 0 ? 1 : -1;
+                    bot.anim += dt * 0.01;
+                    const speed = BOT_SPEED * 1.5; // Run fast to the button!
+                    if (!isNavMeshWall(bot.x + vx * speed, bot.y)) bot.x += vx * speed;
+                    if (!isNavMeshWall(bot.x, bot.y + vy * speed)) bot.y += vy * speed;
+                }
+            } else {
+                bot.isMoving = false;
+            }
+            return;
+        }
+
+        // 2. Doctor Bot Behavior Override
+        if (!bot.isDead && bot.role === 'doctor') {
+            const clinicX = 0.431 * mapW;
+            const clinicY = 0.446 * mapH;
+            
+            if (bot.draggingBodyId !== undefined && bot.draggingBodyId !== null) {
+                // Return bodies back to MedBay clinic
+                if (bot.targetTaskName !== 'MEDBAY_DELIVER') {
+                    bot.path = findAPath(bot.x, bot.y, clinicX, clinicY);
+                    bot.targetTaskName = 'MEDBAY_DELIVER';
+                    if (bot.path && bot.path.length > 1) {
+                        bot.path.shift();
+                    }
+                }
+                
+                const distDist = Math.hypot(clinicX - bot.x, clinicY - bot.y);
+                if (distDist < 45) {
+                    bot.isMoving = false;
+                    bot.path = [];
+                    bot.speechText = "💉 RE-ANIMATING CREWMATE...";
+                    
+                    bot.healTimer = (bot.healTimer || 0) + dt;
+                    if (bot.healTimer >= 2500) {
+                        bot.healTimer = 0;
+                        bot.speechText = "";
+                        
+                        let nearestHealedBody = deadBodies.find(b => b.id === bot.draggingBodyId);
+                        if (!nearestHealedBody) {
+                            nearestHealedBody = deadBodies.find(b => Math.hypot(b.x - clinicX, b.y - clinicY) < 60);
+                        }
+                        
+                        if (nearestHealedBody) {
+                            reviveDeadBody(nearestHealedBody);
+                        } else {
+                            bot.draggingBodyId = null;
+                        }
+                    }
+                    return;
+                }
+            } else {
+                // If there are dead bodies on the ground, find the closest target to collect
+                if (deadBodies.length > 0) {
+                    let nearestBody = null;
+                    let minDist = Infinity;
+                    deadBodies.forEach(body => {
+                        let d = Math.hypot(body.x - bot.x, body.y - bot.y);
+                        if (d < minDist) {
+                            minDist = d;
+                            nearestBody = body;
+                        }
+                    });
+                    
+                    if (nearestBody) {
+                        const targetTask = 'RECOVER_BODY_' + nearestBody.id;
+                        if (bot.targetTaskName !== targetTask) {
+                            bot.path = findAPath(bot.x, bot.y, nearestBody.x, nearestBody.y);
+                            bot.targetTaskName = targetTask;
+                            if (bot.path && bot.path.length > 1) {
+                                bot.path.shift();
+                            }
+                        }
+                        
+                        const distToBody = Math.hypot(nearestBody.x - bot.x, nearestBody.y - bot.y);
+                        if (distToBody < 45) {
+                            bot.draggingBodyId = nearestBody.id;
+                            bot.speechText = "🩹 BODY CLINCHED. TOWING TO WARD!";
+                            bot.path = [];
+                            bot.targetTaskName = '';
+                            return;
+                        }
+                    }
+                }
+            }
+            
+            // Movement update step for Doctor
+            if (bot.path && bot.path.length > 0) {
+                const nextWp = bot.path[0];
+                const dx = nextWp.x - bot.x;
+                const dy = nextWp.y - bot.y;
+                const distToWp = Math.hypot(dx, dy);
+                if (distToWp < 18) {
+                    bot.path.shift();
+                } else {
+                    const angle = Math.atan2(dy, dx);
+                    const vx = Math.cos(angle);
+                    const vy = Math.sin(angle);
+                    bot.isMoving = true;
+                    bot.facing = vx > 0 ? 1 : -1;
+                    bot.anim += dt * 0.01;
+                    const speed = BOT_SPEED;
+                    if (!isNavMeshWall(bot.x + vx * speed, bot.y)) bot.x += vx * speed;
+                    if (!isNavMeshWall(bot.x, bot.y + vy * speed)) bot.y += vy * speed;
+                }
+                return;
+            }
+        }
 
         // Reactor Sabotage Emergency Bot Override (Crewmates cluster to secure scanner terminals)
         if (!bot.isDead && bot.role !== 'impostor' && typeof reactorSabotageTimer !== 'undefined' && reactorSabotageTimer > 0) {
@@ -5625,9 +6563,70 @@ function updateBots(dt) {
                 }
             });
             
+            // Specialized Detective Bot AI (Tracks footprints left near dead bodies, follows suspects, and alerts in chat)
+            if (bot.role === 'detective' && nearestBody && bodyDist < 280 && !votingSessionActive) {
+                if (!bot.trackedSuspectId) {
+                    // Match any footprints near the body that DO NOT belong to the victim or the detective
+                    const nearbyFps = footprints.filter(fp => {
+                        const dToBody = Math.hypot(fp.x - nearestBody.x, fp.y - nearestBody.y);
+                        return dToBody < 120 && fp.charId !== nearestBody.id && fp.charId !== bot.id;
+                    });
+                    
+                    if (nearbyFps.length > 0) {
+                        // Sort so newest footprint is first
+                        nearbyFps.sort((a, b) => b.createdAt - a.createdAt);
+                        const newestFp = nearbyFps[0];
+                        const suspect = CREWMATES.find(c => c.id === newestFp.charId);
+                        
+                        if (suspect && !suspect.isDead) {
+                            bot.trackedSuspectId = suspect.id;
+                            bot.speechText = `🕵️‍♂️ Footprints match ${suspect.name}! Tracing them...`;
+                            
+                            // Log the high precision clue
+                            clues[bot.id] = {
+                                suspectId: suspect.id,
+                                room: getClosestRoomName(nearestBody.x, nearestBody.y),
+                                isDetectiveFootprintTrack: true
+                            };
+                            
+                            // Re-route path directly to the suspect
+                            bot.path = findAPath(bot.x, bot.y, suspect.x, suspect.y);
+                            if (bot.path && bot.path.length > 1) {
+                                bot.path.shift();
+                            }
+                            
+                            // Reset custom speech after 3 seconds
+                            setTimeout(() => { if (bot) bot.speechText = ""; }, 3000);
+                        }
+                    }
+                } else {
+                    // Periodically update path to chase/trace the suspect
+                    const suspect = CREWMATES.find(c => c.id === bot.trackedSuspectId);
+                    if (!suspect || suspect.isDead) {
+                        bot.trackedSuspectId = null;
+                    } else if (Math.random() < 0.05) { // 5% chance per frame to re-route path to their updated position
+                        bot.path = findAPath(bot.x, bot.y, suspect.x, suspect.y);
+                        if (bot.path && bot.path.length > 1) {
+                            bot.path.shift();
+                        }
+                    }
+                }
+            }
+            
             // If near body (< 130px) and no voting session is currently active
             // Modified: Prevent Impostor & Joker self-reports, or delay them heavily so they run away
-            if (bodyDist < 130 && !votingSessionActive && bot.role !== 'impostor' && bot.role !== 'joker') {
+            // Modified (Doctor transportation ignore): Do not report dead bodies that are being carried/moved by the Doctor
+            const isBeingDraggedByDoctor = nearestBody && CREWMATES.some(c => !c.isDead && c.role === 'doctor' && c.draggingBodyId === nearestBody.id);
+            
+            if (isBeingDraggedByDoctor && bodyDist < 180 && !votingSessionActive && bot.role !== 'impostor' && bot.role !== 'joker') {
+                const docChar = CREWMATES.find(c => !c.isDead && c.role === 'doctor' && c.draggingBodyId === nearestBody.id);
+                if (docChar && Math.random() < 0.015 && !bot.speechText) {
+                    bot.speechText = `🩹 Safe travels Dr. ${docChar.name}! Take them to MedBay!`;
+                    setTimeout(() => { if (bot) bot.speechText = ""; }, 2500);
+                }
+            }
+
+            if (bodyDist < 130 && !votingSessionActive && bot.role !== 'impostor' && bot.role !== 'joker' && !isBeingDraggedByDoctor) {
                 let victim = CREWMATES.find(c => c.id === nearestBody.id);
                 triggerDeadbodyReport(bot, victim);
                 return;
@@ -5750,13 +6749,142 @@ function updateBots(dt) {
             return; // Finished updating this joker bot, skip general crew movement!
         }
 
-        // --- BOT IMPOSTOR LOGIC ---
-        if (bot.role === 'impostor') {
+        // --- BOT SEER LOGIC ---
+        if (bot.role === 'seer') {
+            bot.taskTimer += dt;
+            if (!bot.seerCooldown) bot.seerCooldown = 0;
+            if (bot.seerCooldown > 0) bot.seerCooldown -= dt;
+            
+            if (bot.seerCooldown <= 0 && !votingSessionActive) {
+                // Find a nearby unknown crewmate
+                let nearSusList = CREWMATES.filter(c => c.id !== bot.id && !c.isDead && !bot.knownRoles?.[c.id] && Math.hypot(c.x-bot.x, c.y-bot.y) < 200);
+                if (nearSusList.length > 0) {
+                    let target = nearSusList[0];
+                    if (!bot.path || bot.path.length === 0 || bot.targetTaskName !== 'SEER_CHECK') {
+                        bot.path = findAPath(bot.x, bot.y, target.x, target.y);
+                        bot.targetTaskName = 'SEER_CHECK';
+                    }
+                    if (Math.hypot(target.x - bot.x, target.y - bot.y) <= seerRadius) {
+                        bot.isMoving = false;
+                        bot.speechText = "🔮 Checking role...";
+                        bot.checkProgress = (bot.checkProgress || 0) + dt;
+                        if (bot.checkProgress >= 6000) {
+                            if (!bot.knownRoles) bot.knownRoles = {};
+                            bot.knownRoles[target.id] = target.role;
+                            bot.speechText = "🔮 I know!";
+                            bot.seerCooldown = 15000;
+                            bot.checkProgress = 0;
+                            setTimeout(() => { bot.speechText = ""; }, 2500);
+                        }
+                        return; // Halt movement to stare
+                    } else {
+                        bot.checkProgress = 0;
+                    }
+                }
+            }
+            // If they aren't actively checking, let them fall through to normal crewmate wandering/tasks below!
+        }
+
+        // --- BOT IMPOSTOR & JANITOR LOGIC ---
+        if (bot.role === 'impostor' || bot.role === 'janitor') {
             bot.taskTimer += dt; // For fake task timing and wander timing
             
             // Decement bot's kill cooldown
             if (!bot.killCooldown) bot.killCooldown = 0;
             if (bot.killCooldown > 0) bot.killCooldown -= dt;
+
+            // Janitor specific cleanup
+            if (bot.role === 'janitor') {
+                if (!bot.janitorCooldown) bot.janitorCooldown = 0;
+                if (bot.janitorCooldown > 0) bot.janitorCooldown -= dt;
+                
+                if (bot.janitorCooldown <= 0) {
+                    let clBodyIdx = deadBodies.findIndex(b => Math.hypot(b.x - bot.x, b.y - bot.y) < 150);
+                    if (clBodyIdx !== -1) {
+                        deadBodies.splice(clBodyIdx, 1);
+                        bot.janitorCooldown = 15000;
+                    }
+                }
+            }
+
+            // NEW: Aggressive Hunt Doctor Body-Dragger Mechanics
+            // If any Doctor is dragging/moving a body and is spotted within a certain radius,
+            // the Impostor immediately chases and attempts to execute them to preempt healing!
+            let targetDoctor = CREWMATES.find(c => !c.isDead && c.role === 'doctor' && c.draggingBodyId !== undefined && c.draggingBodyId !== null && Math.hypot(c.x - bot.x, c.y - bot.y) < 360);
+            
+            if (targetDoctor) {
+                bot.targetTaskName = 'KILL_DOCTOR';
+                if (!bot.lastDoctorChaseTime) bot.lastDoctorChaseTime = 0;
+                bot.lastDoctorChaseTime += dt;
+                
+                // Re-route path directly towards the doctor's updated position
+                if (bot.lastDoctorChaseTime > 150 || !bot.path || bot.path.length === 0) {
+                    bot.lastDoctorChaseTime = 0;
+                    bot.path = findAPath(bot.x, bot.y, targetDoctor.x, targetDoctor.y);
+                    if (bot.path && bot.path.length > 1) {
+                        bot.path.shift();
+                    }
+                }
+                
+                // Attack range check and execute
+                if (bot.killCooldown <= 0) {
+                    let dToDoc = Math.hypot(targetDoctor.x - bot.x, targetDoctor.y - bot.y);
+                    if (dToDoc < 65) {
+                        targetDoctor.isDead = true;
+                        registerWitnessAndClues(bot.id, targetDoctor.x, targetDoctor.y);
+                        targetDoctor.isMoving = false;
+                        targetDoctor.path = [];
+                        
+                        // Drop any body being carried
+                        targetDoctor.draggingBodyId = null;
+                        
+                        deadBodies.push({
+                            x: targetDoctor.x,
+                            y: targetDoctor.y,
+                            color: targetDoctor.color,
+                            id: targetDoctor.id
+                        });
+                        
+                        bot.killCooldown = 15000 + Math.random() * 10000;
+                        bot.targetTaskName = '';
+                        bot.path = [];
+                        
+                        if (targetDoctor.isPlayer) {
+                            showNotification("🚨 THE IMPOSTOR DETECTED YOU MOVING A BODY AND ELIMINATED YOU TO PREVENT CLINICAL RESUSCITATION!", "error");
+                        } else {
+                            showNotification(`💀 Impostor executed Doctor ${targetDoctor.name} to halt crew resuscitation!`, "error");
+                        }
+                    }
+                }
+                
+                // Handle chase movement
+                if (bot.path && bot.path.length > 0) {
+                    const nextWp = bot.path[0];
+                    const dx = nextWp.x - bot.x;
+                    const dy = nextWp.y - bot.y;
+                    const dist = Math.hypot(dx, dy);
+
+                    if (dist < 18) {
+                        bot.path.shift();
+                    } else {
+                        const angle = Math.atan2(dy, dx);
+                        const vx = Math.cos(angle);
+                        const vy = Math.sin(angle);
+                        const currentSpeed = BOT_SPEED * 1.5; // Chase quickly!
+                        const stepX = vx * currentSpeed;
+                        const stepY = vy * currentSpeed;
+                        
+                        if (!isNavMeshWall(bot.x + stepX, bot.y)) bot.x += stepX;
+                        if (!isNavMeshWall(bot.x, bot.y + stepY)) bot.y += stepY;
+                        bot.facing = dx > 0 ? 1 : -1;
+                        bot.isMoving = true;
+                        bot.anim += dt * 0.015;
+                    }
+                } else {
+                    bot.isMoving = false;
+                }
+                return; // Direct return so standard tasks/wanders/sabotages are bypassed while hunting the doctor!
+            }
 
             // Vent usage logic (1% chance per frame checking when wandering)
             if (!bot.ventCooldown) bot.ventCooldown = 0;
@@ -5793,19 +6921,26 @@ function updateBots(dt) {
             if (bot.killCooldown <= 0) {
                 let victim = null;
                 CREWMATES.forEach(other => {
-                    if (other.id !== bot.id && !other.isDead && other.role !== 'impostor') {
+                    if (other.id !== bot.id && !other.isDead && other.role !== 'impostor' && other.role !== 'spy' && other.role !== 'janitor') {
                         let d = Math.hypot(other.x - bot.x, other.y - bot.y);
                         if (d < 65) {
-                            // Verify ISOLATION from other crew members to remain stealthy
+                            // Verify ISOLATION from other crew members to remain stealthy (relaxed for Agent stopping)
                             let isolated = true;
-                            CREWMATES.forEach(witness => {
-                                if (witness.id !== bot.id && witness.id !== other.id && !witness.isDead) {
-                                    if (Math.hypot(witness.x - bot.x, witness.y - bot.y) < 220) {
-                                        isolated = false;
+                            if (other.role !== 'agent') {
+                                CREWMATES.forEach(witness => {
+                                    if (witness.id !== bot.id && witness.id !== other.id && !witness.isDead) {
+                                        if (Math.hypot(witness.x - bot.x, witness.y - bot.y) < 220) {
+                                            isolated = false;
+                                        }
                                     }
+                                });
+                            }
+                            if (isolated) {
+                                // If we have multiple potential victims, prioritize the agent
+                                if (!victim || other.role === 'agent') {
+                                    victim = other;
                                 }
-                            });
-                            if (isolated) victim = other;
+                            }
                         }
                     }
                 });
@@ -5851,7 +6986,13 @@ function updateBots(dt) {
             }
 
             // Fake tasks routing mechanics (wandering to arbitrary task spots)
-            if (!bot.targetTaskName || bot.taskTimer > 5000) {
+            let agent = CREWMATES.find(c => c.role === 'agent' && !c.isDead);
+            if (agent && agentAlertTriggered) {
+                if (bot.targetTaskName !== 'STOP_AGENT' || !bot.path || bot.path.length === 0 || Math.random() < 0.05) {
+                    bot.targetTaskName = 'STOP_AGENT';
+                    bot.path = findAPath(bot.x, bot.y, agent.x, agent.y);
+                }
+            } else if (!bot.targetTaskName || bot.taskTimer > 5000) {
                 bot.taskTimer = 0;
                 let rndIdx = Math.floor(Math.random() * TASK_LOCATIONS.length);
                 let fakeTask = TASK_LOCATIONS[rndIdx];
@@ -5891,7 +7032,258 @@ function updateBots(dt) {
             return; // Impostors skip crewmate task logic
         }
 
+        // --- BOT SPY LOGIC ---
+        if (bot.role === 'spy') {
+            bot.taskTimer += dt;
+            if (!bot.killCooldown) bot.killCooldown = 0;
+            if (bot.killCooldown > 0) bot.killCooldown -= dt;
+            if (!bot.sampleDelay) bot.sampleDelay = 0;
+            if (bot.sampleDelay > 0) bot.sampleDelay -= dt;
+            
+            if (bot.disguiseTimer && bot.disguiseTimer > 0) {
+                bot.disguiseTimer -= dt;
+                if (bot.disguiseTimer <= 0) {
+                    bot.disguiseTimer = 0;
+                    bot.disguise = null;
+                }
+            }
+            
+            // Sample taking logic
+            if (bot.sampleDelay <= 0 && !bot.disguise) {
+                let target = null;
+                let minDist = Infinity;
+                CREWMATES.forEach(c => {
+                    if (c.id !== bot.id && !c.isDead && c.role !== 'impostor' && c.role !== 'spy') {
+                        let d = Math.hypot(c.x - bot.x, c.y - bot.y);
+                        if (d < 180 && d < minDist) {
+                            minDist = d;
+                            target = c;
+                        }
+                    }
+                });
+                if (target) {
+                    bot.disguise = { id: target.id, name: target.name, color: target.color };
+                    bot.disguiseTimer = 10000;
+                    bot.sampleDelay = 30000; // 30s cooldown
+                }
+            }
+
+            // Core Kill search logic if cooldown is clear
+            if (bot.killCooldown <= 0) {
+                let victim = null;
+                CREWMATES.forEach(other => {
+                    if (other.id !== bot.id && !other.isDead && other.role !== 'impostor' && other.role !== 'spy' && other.role !== 'janitor') {
+                        let d = Math.hypot(other.x - bot.x, other.y - bot.y);
+                        if (d < 65) {
+                            let isolated = true;
+                            if (other.role !== 'agent') {
+                                CREWMATES.forEach(witness => {
+                                    if (witness.id !== bot.id && witness.id !== other.id && !witness.isDead) {
+                                        if (Math.hypot(witness.x - bot.x, witness.y - bot.y) < 220) {
+                                            isolated = false;
+                                        }
+                                    }
+                                });
+                            }
+                            // Braver if disguised
+                            if (isolated || bot.disguise) {
+                                if (!victim || other.role === 'agent') {
+                                    victim = other;
+                                }
+                            }
+                        }
+                    }
+                });
+
+                if (victim) {
+                    victim.isDead = true;
+                    let killerIdToRegister = bot.disguise ? bot.disguise.id : bot.id;
+                    registerWitnessAndClues(killerIdToRegister, victim.x, victim.y);
+                    victim.isMoving = false;
+                    victim.path = [];
+                    bot.taskTimer = 0; 
+                    
+                    deadBodies.push({
+                        x: victim.x,
+                        y: victim.y,
+                        color: victim.color,
+                        id: victim.id
+                    });
+                    
+                    bot.killCooldown = 15000 + Math.random() * 10000; // Reset Cooldown
+                    
+                    let farthestTask = TASK_LOCATIONS[0];
+                    let farthestDist = 0;
+                    TASK_LOCATIONS.forEach(task => {
+                        let d = Math.hypot(bot.x - task.x * mapW, bot.y - task.y * mapH);
+                        if (d > farthestDist) { 
+                            farthestDist = d; 
+                            farthestTask = task; 
+                        }
+                    });
+                    bot.targetTaskName = farthestTask.name;
+                    bot.path = findAPath(bot.x, bot.y, farthestTask.x * mapW, farthestTask.y * mapH);
+                    bot.taskTimer = -6000; // Suspend standard wandering logic while fleeing
+
+                    if (victim.isPlayer) {
+                        showNotification("🚨 ELIMINATED! YOU ARE NOW A GHOST.", "error");
+                    } else {
+                        showNotification("💀 A crewmate has been silently eliminated!", "error");
+                    }
+                }
+            }
+
+            // Fake tasks routing mechanics (wandering to arbitrary task spots)
+            let agent = CREWMATES.find(c => c.role === 'agent' && !c.isDead);
+            if (agent && agentAlertTriggered) {
+                if (bot.targetTaskName !== 'STOP_AGENT' || !bot.path || bot.path.length === 0 || Math.random() < 0.05) {
+                    bot.targetTaskName = 'STOP_AGENT';
+                    bot.path = findAPath(bot.x, bot.y, agent.x, agent.y);
+                }
+            } else if (!bot.targetTaskName || bot.taskTimer > 5000) {
+                bot.taskTimer = 0;
+                let rndIdx = Math.floor(Math.random() * TASK_LOCATIONS.length);
+                let fakeTask = TASK_LOCATIONS[rndIdx];
+                bot.targetTaskName = fakeTask.name;
+                bot.path = findAPath(bot.x, bot.y, fakeTask.x * mapW, fakeTask.y * mapH);
+            }
+
+            // Move towards fake task
+            if (bot.path && bot.path.length > 0) {
+                const nextWp = bot.path[0];
+                const dx = nextWp.x - bot.x;
+                const dy = nextWp.y - bot.y;
+                const dist = Math.hypot(dx, dy);
+
+                if (dist < 18) {
+                    bot.path.shift();
+                    bot.stuckTimer = 0;
+                } else {
+                    const angle = Math.atan2(dy, dx);
+                    const vx = Math.cos(angle);
+                    const vy = Math.sin(angle);
+                    const currentSpeed = (bot.taskTimer < 0) ? BOT_SPEED * 1.6 : BOT_SPEED;
+
+                    const stepX = vx * currentSpeed;
+                    const stepY = vy * currentSpeed;
+    
+                    if (!isNavMeshWall(bot.x + stepX, bot.y)) bot.x += stepX;
+                    if (!isNavMeshWall(bot.x, bot.y + stepY)) bot.y += stepY;
+                    bot.facing = dx > 0 ? 1 : -1;
+                    bot.isMoving = true;
+                    bot.anim += dt * 0.015;
+                }
+            } else {
+                bot.isMoving = false;
+            }
+            return; // Spies skip crewmate task logic
+        }
+
         // --- CREWMATE LOGIC (ALIVE OR GHOST) ---
+        // --- ENGINEER BOT LOGIC (Critical Sabotage Fixes and Venting Escape mechanism) ---
+        if (bot.role === 'engineer' && !bot.isDead) {
+            // 1. Critical Sabotage automatic force-fix when countdown is <= 2.2 seconds
+            if (bot.fixesRemaining === undefined) bot.fixesRemaining = 3;
+            if (bot.fixesRemaining > 0) {
+                if (typeof reactorSabotageTimer !== 'undefined' && reactorSabotageTimer > 0 && reactorSabotageTimer <= 2.2) {
+                    bot.fixesRemaining--;
+                    forceFixSabotage('reactor');
+                    bot.speechText = "🛠️ (Reactor Instant Fixed!)";
+                    setTimeout(() => { if (bot.speechText && bot.speechText.includes("Instant")) bot.speechText = ""; }, 2500);
+                }
+                else if (typeof o2SabotageTimer !== 'undefined' && o2SabotageTimer > 0 && o2SabotageTimer <= 2.2) {
+                    bot.fixesRemaining--;
+                    forceFixSabotage('o2');
+                    bot.speechText = "🛠️ (O2 Instant Fixed!)";
+                    setTimeout(() => { if (bot.speechText && bot.speechText.includes("Instant")) bot.speechText = ""; }, 2500);
+                }
+            }
+
+            // 2. Vent Hiding logic (only in danger, limited stays, 20s cooldowns)
+            if (bot.ventingNode) {
+                if (!bot.ventTimeInVent) bot.ventTimeInVent = 0;
+                bot.ventTimeInVent -= dt;
+                
+                // Track if danger still exists details
+                let nearImpostor = CREWMATES.find(c => !c.isDead && (c.role === 'impostor' || c.role === 'spy' || c.role === 'janitor') && Math.hypot(bot.x - c.x, bot.y - c.y) < 220);
+                
+                // If maximum vent stay reached (10s) or no danger remains: emerge!
+                if (bot.ventTimeInVent <= 0 || !nearImpostor) {
+                    // Spot safest vent that is furthest from any alive impostor
+                    let bestVent = null;
+                    let maxSafeDist = -Infinity;
+                    VENTS.forEach(v => {
+                        const vx = v.x * mapW;
+                        const vy = v.y * mapH;
+                        let minImpDist = Infinity;
+                        CREWMATES.forEach(c => {
+                            if (!c.isDead && (c.role === 'impostor' || c.role === 'spy' || c.role === 'janitor')) {
+                                let d = Math.hypot(vx - c.x, vy - c.y);
+                                if (d < minImpDist) minImpDist = d;
+                            }
+                        });
+                        if (minImpDist > maxSafeDist) {
+                            maxSafeDist = minImpDist;
+                            bestVent = v;
+                        }
+                    });
+
+                    if (bestVent) {
+                        const targetX = bestVent.x * mapW;
+                        const targetY = bestVent.y * mapH;
+                        registerVentWitness(bot.id, bot.x, bot.y, targetX, targetY);
+                        bot.x = targetX;
+                        bot.y = targetY;
+                        bot.ventingNode = null;
+                        bot.ventCooldown = 20000; // 20s cooldown
+                        bot.path = [];
+                        bot.speechText = "🌀 (Emerged to safety!)";
+                        setTimeout(() => { if (bot.speechText && bot.speechText.includes("Emerged")) bot.speechText = ""; }, 2500);
+                        showNotification(`🛠️ Bot Engineer ${bot.name} emerged safely from structural vents`, "success");
+                    }
+                }
+                bot.isMoving = false;
+                return; // halt standard walking / tasks while inside vent
+            } else {
+                // Not venting: manage escape triggers and vent discovery
+                if (!bot.ventCooldown) bot.ventCooldown = 0;
+                if (bot.ventCooldown > 0) {
+                    bot.ventCooldown -= dt;
+                } else {
+                    // Check if there is an approaching threat / impostor nearby (< 130px)
+                    let approachingImpostor = CREWMATES.find(c => !c.isDead && (c.role === 'impostor' || c.role === 'spy' || c.role === 'janitor') && Math.hypot(bot.x - c.x, bot.y - c.y) < 130);
+                    if (approachingImpostor) {
+                        // Locate if there is any vent in immediate region (< 100px)
+                        let closestVent = null;
+                        let minDist = Infinity;
+                        VENTS.forEach(v => {
+                            const vx = v.x * mapW;
+                            const vy = v.y * mapH;
+                            let d = Math.hypot(bot.x - vx, bot.y - vy);
+                            if (d < 100 && d < minDist) {
+                                minDist = d;
+                                closestVent = v;
+                            }
+                        });
+
+                        if (closestVent) {
+                            registerVentWitness(bot.id, bot.x, bot.y, closestVent.x * mapW, closestVent.y * mapH);
+                            bot.x = closestVent.x * mapW;
+                            bot.y = closestVent.y * mapH;
+                            bot.ventingNode = closestVent;
+                            bot.ventTimeInVent = 10000; // remains up to 10s
+                            bot.path = [];
+                            bot.isMoving = false;
+                            bot.speechText = "🌀 (Vented from danger!)";
+                            setTimeout(() => { if (bot.speechText && bot.speechText.includes("Vented")) bot.speechText = ""; }, 2500);
+                            showNotification(`⚠️ Bot Engineer ${bot.name} vented to escape danger!`, "warning");
+                            return; // skip standard task actions immediately
+                        }
+                    }
+                }
+            }
+        }
+
         if (typeof isCommsSabotaged !== 'undefined' && isCommsSabotaged) {
             bot.isMoving = false;
             return;
@@ -6030,15 +7422,48 @@ function cancelAutoTask(reason = "") {
 function updatePlayer(dt) {
     if (!gameStarted) return;
 
+    // --- Engineer State Updates Inside Loop ---
+    if (!player.isDead && player.role === 'engineer') {
+        if (player.ventingNode) {
+            engineerVentTimeInVent += dt / 1000;
+            if (engineerVentTimeInVent >= 10) {
+                // Force eject from the vent system immediately!
+                player.jumpAnimTimer = 0.4;
+                registerVentWitness(0, player.x, player.y, player.x, player.y);
+                player.ventingNode = null;
+                
+                engineerVentCooldown = 20;
+                engineerVentTimeInVent = 0;
+                
+                const btn = document.getElementById('vent-btn');
+                if (btn) {
+                    btn.innerText = "VENT";
+                    btn.style.background = "";
+                    btn.style.boxShadow = "";
+                    btn.style.borderColor = "";
+                }
+                
+                showNotification("⚠️ VENT TIME EXCEEDED! EJECTED FROM VENT.", "warning");
+            }
+        } else {
+            if (engineerVentCooldown > 0) {
+                engineerVentCooldown -= dt / 1000;
+                if (engineerVentCooldown < 0) engineerVentCooldown = 0;
+            }
+        }
+    }
+
     if (player.isDead) {
         const kb = document.getElementById('kill-btn');
         const vb = document.getElementById('vent-btn');
         const sb = document.getElementById('sabotage-btn');
         const ab = document.getElementById('autotask-btn');
+        const seb = document.getElementById('seer-btn');
         if (kb) kb.style.display = 'none';
         if (vb) vb.style.display = 'none';
         if (sb) sb.style.display = 'none';
         if (ab) ab.style.display = 'none';
+        if (seb) seb.style.display = 'none';
     }
 
     if (player.jumpAnimTimer && player.jumpAnimTimer > 0) {
@@ -6287,6 +7712,28 @@ function updatePlayer(dt) {
             reportBtn.style.display = 'none';
         }
     }
+
+    // Doctor HUD updates at the end of updatePlayer
+    if (gameStarted && !player.isDead && player.role === 'doctor') {
+        updateDoctorUI();
+    } else {
+        const moveBtn = document.getElementById('doctor-move-btn');
+        const healBtn = document.getElementById('doctor-heal-btn');
+        if (moveBtn) moveBtn.style.display = 'none';
+        if (healBtn) healBtn.style.display = 'none';
+    }
+
+    // Spy HUD updates
+    if (gameStarted && !player.isDead && player.role === 'spy') {
+        updateSpyUI(dt);
+    } else {
+        const sampleBtn = document.getElementById('spy-sample-btn');
+        const disguiseBtn = document.getElementById('spy-disguise-btn');
+        const cancelBtn = document.getElementById('spy-cancel-btn');
+        if (sampleBtn) sampleBtn.style.display = 'none';
+        if (disguiseBtn) disguiseBtn.style.display = 'none';
+        if (cancelBtn) cancelBtn.style.display = 'none';
+    }
 }
 
 function drawDeadBody(body) {
@@ -6515,15 +7962,44 @@ function drawCrewmate(char) {
         scaleX = 1.0 - Math.sin(ratio * Math.PI * 2) * 0.10;
     }
 
+    if (char.isPlayer && player.isEnteringVent && player.ventEnterProgress) {
+        const shrink = 1.0 - player.ventEnterProgress;
+        scaleX *= shrink;
+        scaleY *= shrink;
+    }
+
     ctx.save(); 
     ctx.translate(px, py + b + jumpY);
     ctx.scale(scaleX, scaleY);
     
-    let isImp = (player.role === 'impostor' && char.role === 'impostor');
-    if (char.isPlayer && char.role === 'impostor') isImp = true;
+    let isBadActor = (char.role === 'impostor' || char.role === 'spy' || char.role === 'janitor');
+    let playerIsBadActor = (player.role === 'impostor' || player.role === 'spy' || player.role === 'janitor');
+    let isImp = (playerIsBadActor && isBadActor);
+    if (char.isPlayer && isBadActor) isImp = true;
+    
+    // Check for Spy Disguise
+    let renderColor = char.color;
+    let renderName = char.name;
+    if (char.disguise) {
+        renderColor = char.disguise.color;
+        renderName = char.disguise.name;
+        // Spies dressed up as impostors doesn't make their name red unless you are impostor?
+        // Let's just say disguise name color is always white to prevent giving it away, 
+        // OR red if rendering team is impostor. But wait, if they disguise, they shouldn't trigger impostor red name unless the person they copied is an impostor.
+        // Let's keep it simple: the color is red only if char actual role is impostor AND player is impostor. 
+        // Wait, if spy disguises as impostor, player shouldn't see it as red unless player is impostor. 
+        // That is already handled by `isImp`.
+    }
+    
     ctx.fillStyle = isImp ? '#ff1a1a' : '#fff'; 
 
-    ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(char.name, 0, -35);
+    ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(renderName, 0, -35);
+    
+    if (char.discoveredRole && player.role === 'seer' && !player.isDead) {
+        ctx.fillStyle = "#fde047";
+        ctx.font = 'bold 9px monospace';
+        ctx.fillText(`[${char.discoveredRole.toUpperCase()}]`, 0, -48);
+    }
 
     // Draw holographic overlay tablet screen when crewmate is completing a task
     if (char.taskTimer > 0 && char.role !== 'impostor') {
@@ -6589,7 +8065,7 @@ function drawCrewmate(char) {
 
     ctx.scale(char.facing, 1);
     ctx.fillStyle = "rgba(0,0,0,0.3)"; ctx.beginPath(); ctx.ellipse(0, 15, 12, 5, 0, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = char.color; ctx.strokeStyle = "#000"; ctx.lineWidth = 2.5;
+    ctx.fillStyle = renderColor; ctx.strokeStyle = "#000"; ctx.lineWidth = 2.5;
     ctx.fillRect(-18, -10, 10, 20); ctx.strokeRect(-18, -10, 10, 20);
     ctx.beginPath(); ctx.roundRect(-15, -25, 30, 40, 12); ctx.fill(); ctx.stroke();
     ctx.fillStyle = "#80d4ff"; ctx.beginPath(); ctx.ellipse(6, -10, 9, 6, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
@@ -6730,6 +8206,90 @@ function gameLoop(ts) {
         if (!votingSessionActive) {
             updatePlayer(16);
             updateBots(16);
+
+            // Generate footprints for all living moving characters
+            CREWMATES.forEach(c => {
+                if (!c.isDead && c.isMoving) {
+                    const inVent = c.isPlayer ? (player.ventingNode || player.ventMovement) : (c.ventingNode || c.ventMovement);
+                    if (!inVent) {
+                        const distSinceLast = c.lastFpX !== undefined ? Math.hypot(c.x - c.lastFpX, c.y - c.lastFpY) : 999;
+                        if (distSinceLast >= 38) { // Footstep stride distance in pixels
+                            footprints.push({
+                                x: c.x,
+                                y: c.y,
+                                color: c.color,
+                                charId: c.id,
+                                createdAt: Date.now()
+                            });
+                            c.lastFpX = c.x;
+                            c.lastFpY = c.y;
+                        }
+                    }
+                }
+            });
+
+            // Decay and remove footprints older than 3 seconds
+            const footprintNow = Date.now();
+            footprints = footprints.filter(fp => footprintNow - fp.createdAt < 3000);
+            
+            // AGENT WARNING & LAST TASK ALERTS
+            let aliveAgent = CREWMATES.find(c => c.role === 'agent' && !c.isDead);
+            if (aliveAgent && aliveAgent.currentTaskIdx === aliveAgent.tasks.length - 1) {
+                if (!agentAlertTriggered) {
+                    agentAlertTriggered = true;
+                    if ((player.role === 'impostor' || player.role === 'spy' || player.role === 'janitor') && !player.isDead) {
+                        const agentWarnBanner = document.getElementById('agent-warning-banner');
+                        if (agentWarnBanner) {
+                            agentWarnBanner.style.display = 'block';
+                        }
+                        showNotification("🚨 AGENT HAS HIS LAST TASK, STOP HIM!", "error");
+                    }
+                }
+            } else {
+                // Hide banner if Agent died, finished, or is not on the last task
+                const agentWarnBanner = document.getElementById('agent-warning-banner');
+                if (agentWarnBanner && agentWarnBanner.style.display === 'block') {
+                    agentWarnBanner.style.display = 'none';
+                }
+            }
+            
+            // SEER LOGIC
+            if (seerActive && seerCheckingTargetId !== null) {
+                let target = CREWMATES.find(c => c.id === seerCheckingTargetId);
+                // Check if target moved out of radius or died or game ended
+                if (!target || target.isDead || player.isDead || Math.hypot(target.x - player.x, target.y - player.y) > seerRadius) {
+                    seerActive = false;
+                    seerCheckingTargetId = null;
+                    seerCheckTimer = 0;
+                    document.getElementById('seer-btn').innerHTML = "SEE";
+                    document.getElementById('seer-btn').classList.remove('disabled');
+                    showNotification("❌ TARGET LOST OR OUT OF RANGE", "error");
+                } else {
+                    seerCheckTimer += 16;
+                    
+                    if (seerCheckTimer >= 6000) {
+                        // Reveal!
+                        seerActive = false;
+                        seerOnCooldown = true;
+                        seerCheckingTargetId = null;
+                        seerCheckTimer = 0;
+                        document.getElementById('seer-btn').innerHTML = "CD";
+                        document.getElementById('seer-btn').classList.add('disabled');
+                        
+                        let roleName = target.role.toUpperCase();
+                        let roleColor = "#fff";
+                        if (target.role === "crewmate") roleColor = "#3b82f6";
+                        if (target.role === "impostor") roleColor = "#ef4444";
+                        if (target.role === "joker") roleColor = "#d946ef";
+                        if (target.role === "sheriff") roleColor = "#f59e0b";
+                        if (target.role === "seer") roleColor = "#fde047";
+                        
+                        showNotification(`🔮 REVEALED: ${target.name} IS A ${roleName}!`, "success");
+                        target.discoveredRole = target.role; // mark their role as discovered locally
+                    }
+                }
+            }
+
             checkWinConditions();
         }
     }
@@ -6778,14 +8338,138 @@ function gameLoop(ts) {
     drawActiveSabotageDoors(ctx);
     ctx.restore();
 
+    // Draw Footprints (only visible to the Detective, i.e., player.role === 'detective')
+    if (player.role === 'detective') {
+        ctx.save();
+        ctx.translate(-camera.x, -camera.y);
+        const footprintNow = Date.now();
+        footprints.forEach(fp => {
+            const age = footprintNow - fp.createdAt;
+            if (age < 3000) {
+                const opacity = Math.max(0, 1 - (age / 3000));
+                ctx.beginPath();
+                ctx.arc(fp.x, fp.y, 4, 0, Math.PI * 2);
+                ctx.fillStyle = fp.color;
+                ctx.globalAlpha = opacity;
+                ctx.fill();
+            }
+        });
+        ctx.restore();
+    }
+
+    // Update positions of dragged dead bodies continuously before drawing
+    deadBodies.forEach(body => {
+        const carrier = CREWMATES.find(c => !c.isDead && c.draggingBodyId === body.id);
+        if (carrier) {
+            body.x = carrier.x - (carrier.facing || 1) * 20;
+            body.y = carrier.y + 10;
+        }
+    });
+
+    // Draw MedBay Resuscitation Glowing Circle in MedBay (431, 446)
+    const resuscitationX = 0.431 * mapW;
+    const resuscitationY = 0.446 * mapH;
+    
+    ctx.save();
+    ctx.translate(-camera.x, -camera.y);
+    
+    // Draw glowing back circle
+    const radPulse = 45 + Math.sin(Date.now() / 250) * 8;
+    const grad = ctx.createRadialGradient(resuscitationX, resuscitationY, 5, resuscitationX, resuscitationY, radPulse);
+    grad.addColorStop(0, "rgba(16, 185, 129, 0.65)");
+    grad.addColorStop(0.5, "rgba(5, 150, 105, 0.3)");
+    grad.addColorStop(1, "rgba(16, 185, 129, 0)");
+    
+    ctx.beginPath();
+    ctx.arc(resuscitationX, resuscitationY, radPulse, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    
+    // Draw beautiful medical boundary stroke ring
+    ctx.strokeStyle = "#10b981";
+    ctx.lineWidth = 3;
+    ctx.shadowBlur = 15;
+    ctx.shadowColor = "#10b981";
+    ctx.beginPath();
+    ctx.arc(resuscitationX, resuscitationY, 45, 0, Math.PI * 2);
+    ctx.stroke();
+    
+    // Draw white medical plus badge inside
+    ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+    ctx.shadowBlur = 0;
+    ctx.beginPath();
+    // Horizontal rect
+    ctx.rect(resuscitationX - 12, resuscitationY - 4, 24, 8);
+    // Vertical rect
+    ctx.rect(resuscitationX - 4, resuscitationY - 12, 8, 24);
+    ctx.fill();
+    
+    ctx.restore();
+
+    // Render custom medical revival effect
+    if (typeof revivalEffectTimer !== 'undefined' && revivalEffectTimer > 0) {
+        revivalEffectTimer -= 0.016;
+        if (revivalEffectTimer < 0) revivalEffectTimer = 0;
+        
+        ctx.save();
+        ctx.translate(-camera.x, -camera.y);
+        
+        const centerEffectX = revivalEffectX;
+        const centerEffectY = revivalEffectY;
+        
+        const prog = 1 - (revivalEffectTimer / 1.5); // 0 to 1
+        const maxRadius = 120;
+        const currentRadius = prog * maxRadius;
+        
+        // Draw expanding green gradient circle
+        ctx.beginPath();
+        ctx.arc(centerEffectX, centerEffectY, currentRadius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(16, 185, 129, ${0.4 * (1 - prog)})`;
+        ctx.fill();
+        
+        ctx.strokeStyle = `rgba(16, 185, 129, ${0.8 * (1 - prog)})`;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        
+        // Draw a pulsing green + sign inside that expands and fades
+        ctx.strokeStyle = `rgba(255, 255, 255, ${0.9 * (1 - prog)})`;
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = "#10b981";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        // horizontal line
+        ctx.moveTo(centerEffectX - 15 * (1 + prog * 0.5), centerEffectY);
+        ctx.lineTo(centerEffectX + 15 * (1 + prog * 0.5), centerEffectY);
+        // vertical line
+        ctx.moveTo(centerEffectX, centerEffectY - 15 * (1 + prog * 0.5));
+        ctx.lineTo(centerEffectX, centerEffectY + 15 * (1 + prog * 0.5));
+        ctx.stroke();
+        
+        // Let's draw some cute little rising '+' signs floating outwards
+        ctx.fillStyle = `rgba(52, 211, 153, ${0.8 * (1 - prog)})`;
+        ctx.font = 'bold 20px monospace';
+        ctx.textAlign = 'center';
+        
+        // Float 4 plus signs in different directions
+        const offset = prog * 45;
+        ctx.fillText("+", centerEffectX - offset, centerEffectY - offset);
+        ctx.fillText("+", centerEffectX + offset, centerEffectY - offset);
+        ctx.fillText("+", centerEffectX - offset, centerEffectY + offset);
+        ctx.fillText("+", centerEffectX + offset, centerEffectY + offset);
+        
+        ctx.restore();
+    }
+
     // Draw static dead bodies flat on the ground
     deadBodies.forEach(body => drawDeadBody(body));
 
     CREWMATES.forEach(c => {
         // Only draw task locators for c if:
         // 1. It is a crewmate
-        // 2. Or it is an impostor faking, but player is also an impostor (so they can see other impostor fake tasks or their own)
-        if (c.role === 'impostor' && player.role !== 'impostor') return;
+        // 2. Or if it is a bad actor (impostor/spy/janitor) faking, but player is also a bad actor (so they can see other bad actors' fake tasks)
+        let isBadActorC = (c.role === 'impostor' || c.role === 'spy' || c.role === 'janitor');
+        let playerIsBadActor = (player.role === 'impostor' || player.role === 'spy' || player.role === 'janitor');
+        if (isBadActorC && !playerIsBadActor) return;
         
         // 3. Filter ghost tasks: if someone is a ghost, only players who are ghosts (including themselves) can see their tasks!
         if (c.isDead && !player.isDead && !c.isPlayer) return;
@@ -6998,7 +8682,7 @@ function gameLoop(ts) {
 
     // Render characters filtered by their ghost visibility
     CREWMATES.filter(c => {
-        if (c.isPlayer && player.ventingNode) {
+        if (c.ventingNode) {
             return false; // Character is completely invisible while venting inside the duct!
         }
         if (c.isDead) {
@@ -7007,12 +8691,47 @@ function gameLoop(ts) {
         return true;
     }).sort((a,b) => a.y - b.y).forEach(c => drawCrewmate(c));
 
+    // Seer rendering
+    if (player.role === 'seer' && !player.isDead) {
+        ctx.save();
+        ctx.beginPath();
+        let sx = player.x - camera.x;
+        let sy = player.y - camera.y;
+        ctx.arc(sx, sy, seerRadius, 0, Math.PI * 2);
+        
+        if (seerActive && seerCheckingTargetId !== null) {
+            let t = CREWMATES.find(c => c.id === seerCheckingTargetId);
+            if (t) {
+                // Glow if checking
+                ctx.fillStyle = "rgba(253, 224, 71, 0.25)";
+                ctx.fill();
+                ctx.strokeStyle = "rgba(253, 224, 71, 0.9)";
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                
+                // Draw 6s Countdown on Seer's Head
+                let remaining = Math.max(0, 6000 - seerCheckTimer) / 1000;
+                ctx.fillStyle = "#fde047";
+                ctx.font = "bold 14px monospace";
+                ctx.textAlign = "center";
+                ctx.fillText(`CHK: ${remaining.toFixed(1)}s`, sx, sy - 50);
+            }
+        } else {
+            // Passive faint circle
+            ctx.strokeStyle = "rgba(253, 224, 71, 0.3)";
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.stroke();
+        }
+        ctx.restore();
+    }
+
     if (!player.isDead) {
         ctx.restore(); // Close vision clipping save scope
     }
 
-    // Render Vents (Red bounding circle for active / impostor / joker)
-    if (gameStarted && (player.role === 'impostor' || player.role === 'joker') && !player.isDead) {
+    // Render Vents (Red/gray bounding circle for active / impostor / joker / engineer / janitor)
+    if (gameStarted && (player.role === 'impostor' || player.role === 'joker' || player.role === 'engineer' || player.role === 'janitor') && !player.isDead) {
         ctx.save();
         let closestVent = null;
         let minDist = Infinity;
@@ -7026,9 +8745,14 @@ function gameLoop(ts) {
             const tyy = vy - camera.y;
             ctx.beginPath();
             ctx.rect(txx - 8, tyy - 8, 16, 16); 
-            ctx.fillStyle = "rgba(255, 0, 0, 0.4)";
+            if (player.role === 'engineer') {
+                ctx.fillStyle = "rgba(0, 100, 255, 0.45)";
+                ctx.strokeStyle = "rgba(56, 189, 248, 0.9)";
+            } else {
+                ctx.fillStyle = "rgba(255, 0, 0, 0.4)";
+                ctx.strokeStyle = "rgba(255, 0, 0, 0.8)";
+            }
             ctx.fill();
-            ctx.strokeStyle = "rgba(255, 0, 0, 0.8)";
             ctx.lineWidth = 2;
             ctx.stroke();
 
@@ -7134,7 +8858,11 @@ function gameLoop(ts) {
             const btn = document.getElementById('vent-btn');
             if (btn) {
                 btn.style.display = 'flex';
-                btn.innerText = "EMERGE";
+                if (player.role === 'engineer') {
+                    btn.innerText = `EMERGE (${Math.ceil(10 - engineerVentTimeInVent)}s)`;
+                } else {
+                    btn.innerText = "EMERGE";
+                }
                 btn.style.background = "radial-gradient(circle, #10b981 40%, #047857 100%)";
                 btn.style.boxShadow = "0 0 25px rgba(16, 185, 129, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.5)";
                 btn.style.borderColor = "#34d399";
@@ -7147,9 +8875,18 @@ function gameLoop(ts) {
                 const ty = closestVent.y * mapH - camera.y;
                 ctx.beginPath();
                 ctx.arc(tx, ty, 20 + ((Math.sin(Date.now() / 150) + 1) / 2) * 5, 0, Math.PI * 2);
-                ctx.fillStyle = "rgba(255, 0, 0, 0.3)";
-                ctx.fill();
-                ctx.strokeStyle = "rgba(255, 200, 200, 0.8)";
+                if (player.role === 'engineer') {
+                    if (engineerVentCooldown > 0) {
+                        ctx.fillStyle = "rgba(107, 114, 128, 0.45)"; // Gray circle for cooldown
+                        ctx.strokeStyle = "rgba(156, 163, 175, 0.8)";
+                    } else {
+                        ctx.fillStyle = "rgba(0, 100, 255, 0.35)"; // Blue circle for engineer
+                        ctx.strokeStyle = "rgba(56, 189, 248, 0.9)";
+                    }
+                } else {
+                    ctx.fillStyle = "rgba(255, 0, 0, 0.3)";
+                    ctx.strokeStyle = "rgba(255, 200, 200, 0.8)";
+                }
                 ctx.lineWidth = 3;
                 ctx.stroke();
                 
@@ -7157,10 +8894,17 @@ function gameLoop(ts) {
                 const btn = document.getElementById('vent-btn');
                 if (btn) {
                     btn.style.display = 'flex';
-                    btn.innerText = "VENT";
-                    btn.style.background = ""; // falls back to default RED theme
-                    btn.style.boxShadow = "";
-                    btn.style.borderColor = "";
+                    if (player.role === 'engineer' && engineerVentCooldown > 0) {
+                        btn.innerText = `COOL (${Math.ceil(engineerVentCooldown)}s)`;
+                        btn.style.background = "radial-gradient(circle, #4b5563 40%, #1f2937 100%)";
+                        btn.style.boxShadow = "0 0 15px rgba(75, 85, 99, 0.5)";
+                        btn.style.borderColor = "#9ca3af";
+                    } else {
+                        btn.innerText = "VENT";
+                        btn.style.background = ""; // falls back to default RED theme
+                        btn.style.boxShadow = "";
+                        btn.style.borderColor = "";
+                    }
                 }
             } else {
                 const btn = document.getElementById('vent-btn');
@@ -7251,6 +8995,49 @@ function gameLoop(ts) {
                 drawDirectionalArrow(ctx, 0.722 * mapW, 0.364 * mapH, "O2 CONSOLE B", "#ef4444");
             }
         }
+        
+        // Agent tracking arrows render
+        if (player.role === 'agent' && !player.isDead) {
+            if (player.currentTaskIdx >= player.tasks.length) {
+                // Reveal all impostors and spy and janitor
+                CREWMATES.forEach(c => {
+                    if ((c.role === 'impostor' || c.role === 'spy' || c.role === 'janitor') && !c.isDead && c.id !== player.id) {
+                        drawDirectionalArrow(ctx, c.x, c.y, `🚨 IMPOSTOR: ${c.name.toUpperCase()}`, "#ef4444");
+                    }
+                    if (c.role === 'joker' && !c.isDead && c.id !== player.id) {
+                        drawDirectionalArrow(ctx, c.x, c.y, `🔮 NEUTRAL: ${c.name.toUpperCase()}`, "#d946ef");
+                    }
+                });
+            }
+        }
+
+        // Impostor alerts and agent-stopping arrow render
+        if ((player.role === 'impostor' || player.role === 'spy' || player.role === 'janitor') && !player.isDead) {
+            CREWMATES.forEach(c => {
+                if (c.role === 'agent' && !c.isDead) {
+                    if (c.currentTaskIdx === c.tasks.length - 1) {
+                        drawDirectionalArrow(ctx, c.x, c.y, `🕵️ STOP AGENT: ${c.name.toUpperCase()}`, "#ef4444");
+                    }
+                }
+            });
+        }
+
+        // Doctor tracking arrows for dead bodies
+        if (player.role === 'doctor' && !player.isDead) {
+            deadBodies.forEach(body => {
+                if (Math.floor(Date.now() / 400) % 2 === 0) {
+                    const victimChar = CREWMATES.find(c => c.id === body.id);
+                    const labelStr = victimChar ? `🩹 RECOVER DEAD BODY: ${victimChar.name.toUpperCase()}` : "🩹 RECOVER DEAD BODY";
+                    drawDirectionalArrow(ctx, body.x, body.y, labelStr, "#10b981");
+                }
+            });
+            
+            if (player.draggingBodyId !== undefined && player.draggingBodyId !== null) {
+                if (Math.floor(Date.now() / 350) % 2 === 0) {
+                    drawDirectionalArrow(ctx, 0.431 * mapW, 0.446 * mapH, "🧪 MEDBAY CLINICAL RESUSCITATION UNIT (431, 446)", "#10b981");
+                }
+            }
+        }
     }
 
     requestAnimationFrame(gameLoop);
@@ -7287,6 +9074,40 @@ function showNotification(text, type = "info") {
             }
         }, 2200);
     }
+}
+
+function triggerSeer() {
+    if (player.role !== 'seer' || player.isDead) return;
+    if (seerOnCooldown) {
+        showNotification("⏳ SEER ABILITY ON COOLDOWN UNTIL NEXT MEETING", "warning");
+        return;
+    }
+    const btn = document.getElementById('seer-btn');
+    if (seerActive) {
+        // Cancel checking manually
+        seerActive = false;
+        seerCheckingTargetId = null;
+        seerCheckTimer = 0;
+        btn.innerHTML = "SEE";
+        btn.classList.remove('disabled');
+        return;
+    }
+    
+    // Find if someone is tightly within radius
+    let targets = CREWMATES.filter(c => !c.isPlayer && !c.isDead && Math.hypot(c.x - player.x, c.y - player.y) <= seerRadius);
+    if (targets.length === 0) {
+        showNotification("❌ NO ONE IN RANGE", "warning");
+        return;
+    }
+    
+    // Sort by closest
+    targets.sort((a,b) => Math.hypot(a.x - player.x, a.y - player.y) - Math.hypot(b.x - player.x, b.y - player.y));
+    
+    seerActive = true;
+    seerCheckingTargetId = targets[0].id;
+    seerCheckTimer = 0;
+    btn.innerHTML = "CHK";
+    btn.classList.add('disabled');
 }
 
 function toggleAutoTask() {
@@ -7608,7 +9429,7 @@ function updateSecurityCameras() {
 
                 // Name tag above
                 cCtx.fillStyle = c.isPlayer ? '#4df34d' : '#ffffff';
-                if (c.role === 'impostor' && player.role === 'impostor') {
+                if ((c.role === 'impostor' || c.role === 'spy' || c.role === 'janitor') && (player.role === 'impostor' || player.role === 'spy' || player.role === 'janitor')) {
                     cCtx.fillStyle = '#ff3333';
                 }
                 cCtx.font = 'bold 9px monospace';
@@ -7655,11 +9476,21 @@ document.getElementById('role-select-btn').addEventListener('click', () => {
     const impCard = document.getElementById('card-impostor');
     const sheriffCard = document.getElementById('card-sheriff');
     const jokerCard = document.getElementById('card-joker');
+    const seerCard = document.getElementById('card-seer');
+    const agentCard = document.getElementById('card-agent');
+    const engCard = document.getElementById('card-engineer');
+    const detCard = document.getElementById('card-detective');
+    const docCard = document.getElementById('card-doctor');
     
     if (crewCard) crewCard.classList.remove('selected');
     if (impCard) impCard.classList.remove('selected');
     if (sheriffCard) sheriffCard.classList.remove('selected');
     if (jokerCard) jokerCard.classList.remove('selected');
+    if (seerCard) seerCard.classList.remove('selected');
+    if (agentCard) agentCard.classList.remove('selected');
+    if (engCard) engCard.classList.remove('selected');
+    if (detCard) detCard.classList.remove('selected');
+    if (docCard) docCard.classList.remove('selected');
     
     if (player.role === 'impostor') {
         if (impCard) impCard.classList.add('selected');
@@ -7667,6 +9498,16 @@ document.getElementById('role-select-btn').addEventListener('click', () => {
         if (sheriffCard) sheriffCard.classList.add('selected');
     } else if (player.role === 'joker') {
         if (jokerCard) jokerCard.classList.add('selected');
+    } else if (player.role === 'seer') {
+        if (seerCard) seerCard.classList.add('selected');
+    } else if (player.role === 'agent') {
+        if (agentCard) agentCard.classList.add('selected');
+    } else if (player.role === 'engineer') {
+        if (engCard) engCard.classList.add('selected');
+    } else if (player.role === 'detective') {
+        if (detCard) detCard.classList.add('selected');
+    } else if (player.role === 'doctor') {
+        if (docCard) docCard.classList.add('selected');
     } else {
         if (crewCard) crewCard.classList.add('selected');
     }
@@ -7685,14 +9526,37 @@ document.getElementById('close-role-select').addEventListener('click', () => {
     document.getElementById('role-select-dialog').style.display = 'none';
 });
 
+function filterRoles(category, btn) {
+    document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+
+    const mapping = {
+        'impostor': ['impostor', 'spy', 'janitor'],
+        'crewmate': ['crewmate', 'agent', 'engineer', 'detective', 'doctor', 'seer', 'sheriff', 'guardian', 'plumber', 'hacker', 'scout', 'mayor', 'veteran', 'grinch', 'baiter', 'security', 'time-master', 'swapper', 'warden', 'samurai', 'whitjack', 'hunter', 'magician', 'lord', 'nezha', 'light-warrior', 'adventurer', 'archaeologist', 'judge', 'xiao-yao'],
+        'neutral': ['joker']
+    };
+
+    const cards = document.querySelectorAll('.role-card');
+    cards.forEach(card => {
+        const role = card.id.replace('card-', '');
+        if (category === 'all' || (mapping[category] && mapping[category].includes(role))) {
+            card.classList.remove('hidden');
+        } else {
+            card.classList.add('hidden');
+        }
+    });
+}
+
 function setPlayerRole(newRole) {
     const oldRole = player.role;
     if (newRole === oldRole) return;
     
     player.role = newRole;
     
-    // Clear venting of former impostor/joker if venting
-    if ((oldRole === 'impostor' || oldRole === 'joker') && player.ventingNode) {
+    document.getElementById('cleanup-btn').style.display = 'none';
+
+    // Clear venting of former impostor/joker/engineer if venting
+    if ((oldRole === 'impostor' || oldRole === 'joker' || oldRole === 'engineer') && player.ventingNode) {
         player.jumpAnimTimer = 0.4;
         registerVentWitness(0, player.x, player.y, player.x, player.y);
         player.ventingNode = null;
@@ -7706,10 +9570,11 @@ function setPlayerRole(newRole) {
     }
     
     if (newRole === 'impostor') {
-        if (oldRole !== 'impostor') {
+        if (oldRole !== 'impostor' && oldRole !== 'spy' && oldRole !== 'janitor') {
             totalTasks = Math.max(0, totalTasks - 4);
         }
         document.getElementById('kill-btn').style.display = 'flex';
+        document.getElementById('seer-btn').style.display = 'none';
         document.getElementById('vent-btn').style.display = 'flex';
         document.getElementById('sabotage-btn').style.display = 'flex';
         document.getElementById('autotask-btn').style.display = 'none';
@@ -7721,10 +9586,11 @@ function setPlayerRole(newRole) {
         updateTaskUI();
         showNotification("🎭 RE-ASSIGNED: YOU ARE NOW AN IMPOSTOR", "error");
     } else if (newRole === 'sheriff') {
-        if (oldRole === 'impostor') {
+        if (oldRole === 'impostor' || oldRole === 'spy' || oldRole === 'janitor') {
             totalTasks += 4;
         }
         document.getElementById('kill-btn').style.display = 'flex';
+        document.getElementById('seer-btn').style.display = 'none';
         document.getElementById('vent-btn').style.display = 'none';
         document.getElementById('sabotage-btn').style.display = 'none';
         document.getElementById('autotask-btn').style.display = 'flex';
@@ -7733,21 +9599,129 @@ function setPlayerRole(newRole) {
         updateTaskUI();
         showNotification("🤠 RE-ASSIGNED: YOU ARE NOW THE SHERIFF", "warning");
     } else if (newRole === 'joker') {
-        if (oldRole === 'impostor') {
+        if (oldRole === 'impostor' || oldRole === 'spy' || oldRole === 'janitor') {
             totalTasks += 4;
         }
         document.getElementById('kill-btn').style.display = 'none';
+        document.getElementById('seer-btn').style.display = 'none';
         document.getElementById('vent-btn').style.display = 'flex';
         document.getElementById('sabotage-btn').style.display = 'none';
         document.getElementById('autotask-btn').style.display = 'flex';
         document.querySelector('.task-label').innerText = "FAKE TASKS";
         updateTaskUI();
         showNotification("🎭 RE-ASSIGNED: YOU ARE NOW THE JOKER", "info");
-    } else { // crewmate
-        if (oldRole === 'impostor') {
+    } else if (newRole === 'seer') {
+        if (oldRole === 'impostor' || oldRole === 'spy' || oldRole === 'janitor') {
             totalTasks += 4;
         }
         document.getElementById('kill-btn').style.display = 'none';
+        document.getElementById('seer-btn').style.display = 'flex';
+        document.getElementById('vent-btn').style.display = 'none';
+        document.getElementById('sabotage-btn').style.display = 'none';
+        document.getElementById('autotask-btn').style.display = 'flex';
+        document.querySelector('.task-label').innerText = "CREW TASK COMPLETION";
+        seerActive = false;
+        seerCheckingTargetId = null;
+        updateTaskUI();
+        showNotification("🔮 RE-ASSIGNED: YOU ARE NOW THE SEER", "info");
+    } else if (newRole === 'agent') {
+        if (oldRole === 'impostor' || oldRole === 'spy' || oldRole === 'janitor') {
+            totalTasks += 4;
+        }
+        // Guarantee Agent has exactly 5 tasks
+        if (player.tasks.length < 5) {
+            let pool = TASK_LOCATIONS.filter(tl => !player.tasks.some(pt => pt.name === tl.name));
+            if (pool.length > 0) {
+                let rIdx = Math.floor(Math.random() * pool.length);
+                player.tasks.push(pool[rIdx]);
+                totalTasks += 1;
+            }
+        }
+        document.getElementById('kill-btn').style.display = 'none';
+        document.getElementById('seer-btn').style.display = 'none';
+        document.getElementById('vent-btn').style.display = 'none';
+        document.getElementById('sabotage-btn').style.display = 'none';
+        document.getElementById('autotask-btn').style.display = 'flex';
+        document.querySelector('.task-label').innerText = "CREW TASK COMPLETION";
+        updateTaskUI();
+        showNotification("🕵️ RE-ASSIGNED: YOU ARE NOW THE AGENT", "success");
+    } else if (newRole === 'engineer') {
+        if (oldRole === 'impostor' || oldRole === 'spy' || oldRole === 'janitor') {
+            totalTasks += 4;
+        }
+        document.getElementById('kill-btn').style.display = 'none';
+        document.getElementById('seer-btn').style.display = 'none';
+        document.getElementById('vent-btn').style.display = 'flex';
+        // SABOTAGE button is displayed so Engineer can open they are fix map dialog
+        document.getElementById('sabotage-btn').style.display = 'flex';
+        document.getElementById('autotask-btn').style.display = 'flex';
+        document.querySelector('.task-label').innerText = "CREW TASK COMPLETION";
+        updateTaskUI();
+        showNotification("🛠️ RE-ASSIGNED: YOU ARE NOW THE ENGINEER", "info");
+    } else if (newRole === 'detective') {
+        if (oldRole === 'impostor' || oldRole === 'spy' || oldRole === 'janitor') {
+            totalTasks += 4;
+        }
+        document.getElementById('kill-btn').style.display = 'none';
+        document.getElementById('seer-btn').style.display = 'none';
+        document.getElementById('vent-btn').style.display = 'none';
+        document.getElementById('sabotage-btn').style.display = 'none';
+        document.getElementById('autotask-btn').style.display = 'flex';
+        document.querySelector('.task-label').innerText = "CREW TASK COMPLETION";
+        updateTaskUI();
+        showNotification("🕵️‍♂️ RE-ASSIGNED: YOU ARE NOW THE DETECTIVE", "info");
+    } else if (newRole === 'doctor') {
+        if (oldRole === 'impostor' || oldRole === 'spy' || oldRole === 'janitor') {
+            totalTasks += 4;
+        }
+        document.getElementById('kill-btn').style.display = 'none';
+        document.getElementById('seer-btn').style.display = 'none';
+        document.getElementById('vent-btn').style.display = 'none';
+        document.getElementById('sabotage-btn').style.display = 'none';
+        document.getElementById('autotask-btn').style.display = 'flex';
+        document.querySelector('.task-label').innerText = "CREW TASK COMPLETION";
+        updateTaskUI();
+        showNotification("🧪 RE-ASSIGNED: YOU ARE NOW THE DOCTOR", "success");
+    } else if (newRole === 'spy') {
+        if (oldRole !== 'impostor' && oldRole !== 'spy' && oldRole !== 'janitor') {
+            totalTasks = Math.max(0, totalTasks - 4);
+        }
+        document.getElementById('kill-btn').style.display = 'flex';
+        document.getElementById('seer-btn').style.display = 'none';
+        document.getElementById('vent-btn').style.display = 'none';
+        document.getElementById('sabotage-btn').style.display = 'flex';
+        document.getElementById('autotask-btn').style.display = 'none';
+        if (autoTaskState.active) {
+            cancelAutoTask("");
+        }
+        document.querySelector('.task-label').innerText = "FAKE TASKS";
+        killCooldownTimer = KILL_COOLDOWN_MAX;
+        updateTaskUI();
+        showNotification("🕵️‍♂️ RE-ASSIGNED: YOU ARE NOW THE SPY", "error");
+    } else if (newRole === 'janitor') {
+        if (oldRole !== 'impostor' && oldRole !== 'spy' && oldRole !== 'janitor') {
+            totalTasks = Math.max(0, totalTasks - 4);
+        }
+        document.getElementById('kill-btn').style.display = 'flex';
+        document.getElementById('seer-btn').style.display = 'none';
+        document.getElementById('vent-btn').style.display = 'flex';
+        document.getElementById('sabotage-btn').style.display = 'flex';
+        document.getElementById('cleanup-btn').style.display = 'flex';
+        document.getElementById('autotask-btn').style.display = 'none';
+        if (autoTaskState.active) {
+            cancelAutoTask("");
+        }
+        document.querySelector('.task-label').innerText = "FAKE TASKS";
+        killCooldownTimer = KILL_COOLDOWN_MAX;
+        janitorCooldownTimer = 15;
+        updateTaskUI();
+        showNotification("🧹 RE-ASSIGNED: YOU ARE NOW THE JANITOR", "error");
+    } else { // crewmate
+        if (oldRole === 'impostor' || oldRole === 'spy' || oldRole === 'janitor') {
+            totalTasks += 4;
+        }
+        document.getElementById('kill-btn').style.display = 'none';
+        document.getElementById('seer-btn').style.display = 'none';
         document.getElementById('vent-btn').style.display = 'none';
         document.getElementById('sabotage-btn').style.display = 'none';
         document.getElementById('autotask-btn').style.display = 'flex';
@@ -7756,16 +9730,35 @@ function setPlayerRole(newRole) {
         showNotification("🛡️ RE-ASSIGNED: YOU ARE NOW A CREWMATE", "info");
     }
     
+    // Clear any active spy states
+    player.disguise = null;
+    player.sample = null;
+    player.sampleCooldown = 0;
+    
     // Update card selection highlight
     const crewCard = document.getElementById('card-crewmate');
     const impCard = document.getElementById('card-impostor');
     const sheriffCard = document.getElementById('card-sheriff');
     const jokerCard = document.getElementById('card-joker');
+    const seerCard = document.getElementById('card-seer');
+    const agentCard = document.getElementById('card-agent');
+    const engCard = document.getElementById('card-engineer');
+    const detCard = document.getElementById('card-detective');
+    const docCard = document.getElementById('card-doctor');
+    const spyCard = document.getElementById('card-spy');
+    const janitorCard = document.getElementById('card-janitor');
     
     if (crewCard) crewCard.classList.remove('selected');
     if (impCard) impCard.classList.remove('selected');
     if (sheriffCard) sheriffCard.classList.remove('selected');
     if (jokerCard) jokerCard.classList.remove('selected');
+    if (seerCard) seerCard.classList.remove('selected');
+    if (agentCard) agentCard.classList.remove('selected');
+    if (engCard) engCard.classList.remove('selected');
+    if (detCard) detCard.classList.remove('selected');
+    if (docCard) docCard.classList.remove('selected');
+    if (spyCard) spyCard.classList.remove('selected');
+    if (janitorCard) janitorCard.classList.remove('selected');
     
     if (newRole === 'impostor') {
         if (impCard) impCard.classList.add('selected');
@@ -7773,6 +9766,20 @@ function setPlayerRole(newRole) {
         if (sheriffCard) sheriffCard.classList.add('selected');
     } else if (newRole === 'joker') {
         if (jokerCard) jokerCard.classList.add('selected');
+    } else if (newRole === 'seer') {
+        if (seerCard) seerCard.classList.add('selected');
+    } else if (newRole === 'agent') {
+        if (agentCard) agentCard.classList.add('selected');
+    } else if (newRole === 'engineer') {
+        if (engCard) engCard.classList.add('selected');
+    } else if (newRole === 'detective') {
+        if (detCard) detCard.classList.add('selected');
+    } else if (newRole === 'doctor') {
+        if (docCard) docCard.classList.add('selected');
+    } else if (newRole === 'spy') {
+        if (spyCard) spyCard.classList.add('selected');
+    } else if (newRole === 'janitor') {
+        if (janitorCard) janitorCard.classList.add('selected');
     } else {
         if (crewCard) crewCard.classList.add('selected');
     }
@@ -7807,14 +9814,14 @@ window.setPlayerRole = setPlayerRole;
 document.getElementById('autotask-btn').addEventListener('click', toggleAutoTask);
 document.getElementById('kill-btn').addEventListener('click', () => {
     if (player.isDead || killCooldownTimer > 0) return;
-    if (player.role !== 'impostor' && player.role !== 'sheriff') return;
+    if (player.role !== 'impostor' && player.role !== 'sheriff' && player.role !== 'spy' && player.role !== 'janitor') return;
     
-    if (player.role === 'impostor') {
+    if (player.role === 'impostor' || player.role === 'spy' || player.role === 'janitor') {
         // Find closest victim
         let closestVictim = null;
         let minDist = Infinity;
         CREWMATES.forEach(c => {
-            if (!c.isPlayer && !c.isDead && c.role !== 'impostor') {
+            if (!c.isPlayer && !c.isDead && c.role !== 'impostor' && c.role !== 'spy' && c.role !== 'janitor') {
                 let d = Math.hypot(c.x - player.x, c.y - player.y);
                 if (d < 120 && d < minDist) {
                     minDist = d;
@@ -7825,7 +9832,10 @@ document.getElementById('kill-btn').addEventListener('click', () => {
         
         if (closestVictim) {
             closestVictim.isDead = true;
-            registerWitnessAndClues(0, closestVictim.x, closestVictim.y);
+            let executingId = 0;
+            if (player.role === 'spy' && player.disguise) executingId = player.disguise.id;
+            
+            registerWitnessAndClues(executingId, closestVictim.x, closestVictim.y);
             closestVictim.isMoving = false;
             closestVictim.path = [];
             
@@ -7861,7 +9871,7 @@ document.getElementById('kill-btn').addEventListener('click', () => {
         });
         
         if (closestTarget) {
-            if (closestTarget.role === 'impostor') {
+            if (closestTarget.role === 'impostor' || closestTarget.role === 'spy' || closestTarget.role === 'janitor') {
                 // Eliminate Impostor successfully!
                 closestTarget.isDead = true;
                 registerWitnessAndClues(0, closestTarget.x, closestTarget.y);
@@ -7903,11 +9913,72 @@ document.getElementById('kill-btn').addEventListener('click', () => {
     }
 });
 
+document.getElementById('cleanup-btn').addEventListener('click', () => {
+    if (player.isDead || janitorCooldownTimer > 0) return;
+    if (player.role !== 'janitor') return;
+
+    let clBodyIdx = deadBodies.findIndex(b => Math.hypot(b.x - player.x, b.y - player.y) < 150);
+    if (clBodyIdx !== -1) {
+        // Find body
+        let bodyToClean = deadBodies[clBodyIdx];
+        
+        // Remove from deadBodies right now or animate?
+        // Create an animation effect object or just remove it instantly and show an effect over 1s?
+        
+        // Actually, we can just remove it from `deadBodies` and handle the body visibility.
+        deadBodies.splice(clBodyIdx, 1);
+        
+        // Add a "clean wipe" visual effect to the map? The request says "a 🧹 icon will wipe for 1s then the body will erase".
+        // A simple way is to add an object to an effects array. Let's just create an overlay element or draw it in ctx.
+        // It's going to be cleaner to just show a notification or add an effect in the render loop. Since there's no generalized `effects` array, we can just remove the body and show a toast, or create a temporary DOM element over the body in canvas.
+        
+        let cx = window.innerWidth / 2 + (bodyToClean.x - camera.x);
+        let cy = window.innerHeight / 2 + (bodyToClean.y - camera.y);
+        
+        const wipeElem = document.createElement('div');
+        wipeElem.innerHTML = '🧹';
+        wipeElem.style.position = 'absolute';
+        wipeElem.style.left = (cx - 20) + 'px';
+        wipeElem.style.top = (cy - 20) + 'px';
+        wipeElem.style.fontSize = '40px';
+        wipeElem.style.zIndex = '1000';
+        wipeElem.style.transition = 'all 1s ease';
+        wipeElem.style.pointerEvents = 'none';
+        document.body.appendChild(wipeElem);
+        
+        // Animate it swinging
+        let startT = performance.now();
+        let animObj = setInterval(() => {
+            let p = (performance.now() - startT) / 1000;
+            if (p >= 1) {
+                clearInterval(animObj);
+                document.body.removeChild(wipeElem);
+            } else {
+                let wave = Math.sin(p * Math.PI * 6) * 20; // wipe back and forth
+                let curCx = window.innerWidth / 2 + (bodyToClean.x - camera.x);
+                let curCy = window.innerHeight / 2 + (bodyToClean.y - camera.y);
+                wipeElem.style.left = (curCx - 20 + wave) + 'px';
+                wipeElem.style.top = (curCy - 20) + 'px';
+            }
+        }, 16);
+
+        janitorCooldownTimer = JANITOR_COOLDOWN_MAX;
+        
+        showNotification("🧹 CRIME SCENE CLEANED!", "success");
+    }
+});
+
 // Wire restart actions
 document.getElementById('restart-btn').addEventListener('click', resetGame);
 document.getElementById('end-restart-btn').addEventListener('click', resetGame);
 document.getElementById('vent-btn').addEventListener('click', () => {
-    if (player.role !== 'impostor' && player.role !== 'joker') return;
+    if (player.role !== 'impostor' && player.role !== 'joker' && player.role !== 'engineer' && player.role !== 'janitor') return;
+    
+    // Check if player is an engineer with an active cooldown before they can enter the vent
+    if (player.role === 'engineer' && !player.ventingNode && engineerVentCooldown > 0) {
+        showNotification("⚠️ VENTING ON COOLDOWN!", "warning");
+        return;
+    }
     
     // Check if player is already inside the vent system
     if (player.ventingNode) {
@@ -7915,6 +9986,12 @@ document.getElementById('vent-btn').addEventListener('click', () => {
         player.jumpAnimTimer = 0.4; // 0.4 seconds jumping timeline
         registerVentWitness(0, player.x, player.y, player.x, player.y);
         player.ventingNode = null; // Clear venting state
+        
+        // If the player is the engineer, start their venting cooldown on emergence
+        if (player.role === 'engineer') {
+            engineerVentCooldown = 20; // 20s cooldown
+            engineerVentTimeInVent = 0; // reset active vent time
+        }
         
         // Reset vent button UI style
         const btn = document.getElementById('vent-btn');
@@ -7946,6 +10023,7 @@ document.getElementById('vent-btn').addEventListener('click', () => {
         // Enters the vent silently and trigger dropdown animation
         player.isEnteringVent = true;
         player.enteringVentTarget = currentVent;
+        player.jumpAnimTimer = 0.4; // Trigger jump animation as they enter the vent!
         
         player.isMoving = false;
         player.path = [];
@@ -8020,18 +10098,132 @@ function triggerCriticalSabotageCooldowns(resolvedType) {
     updateSabotageButtonStates();
 }
 
+function forceFixSabotage(room) {
+    if (room === 'reactor') {
+        reactorSabotageTimer = 0;
+        reactorHeld = [false, false];
+        playerHoldingReactor = [false, false];
+        activeReactorPad = null;
+        const rpad = document.getElementById('reactor-pad-dialog');
+        if (rpad) rpad.style.display = 'none';
+        const rwarn = document.getElementById('reactor-warning-banner');
+        if (rwarn) rwarn.style.display = 'none';
+        
+        CREWMATES.forEach(c => {
+            if (!c.isPlayer && !c.isDead) c.path = [];
+        });
+        cancelAutoTask();
+        showNotification("✅ REACTOR MELTDOWN AVERTED!", "success");
+        triggerCriticalSabotageCooldowns('reactor');
+    } else if (room === 'o2') {
+        o2SabotageTimer = 0;
+        o2Fixed = [true, true];
+        const owarn = document.getElementById('o2-warning-banner');
+        if (owarn) owarn.style.display = 'none';
+        const okeypad = document.getElementById('o2-keypad-dialog');
+        if (okeypad) okeypad.style.display = 'none';
+        
+        CREWMATES.forEach(c => {
+            if (!c.isPlayer && !c.isDead) {
+                c.path = [];
+                c.o2FixTimer = 0;
+                c.targetTaskName = '';
+            }
+        });
+        showNotification("💨 O2 DEPLETION RESOLVED!", "success");
+        triggerCriticalSabotageCooldowns('o2');
+    } else if (room === 'electrical-lights') {
+        electricalSabotageTimer = 0;
+        for (let i = 0; i < 8; i++) {
+            electricalSwitches[i] = true;
+        }
+        const epnl = document.getElementById('electrical-panel-dialog');
+        if (epnl) epnl.style.display = 'none';
+        
+        CREWMATES.forEach(c => {
+            if (!c.isPlayer && !c.isDead) {
+                c.path = [];
+            }
+        });
+        showNotification("⚡ ELECTRICAL LIGHTS RETRIEVED!", "success");
+        triggerCriticalSabotageCooldowns('electrical-lights');
+    } else if (room === 'comms') {
+        isCommsSabotaged = false;
+        commsTrackTimer = 0;
+        const rcomms = document.getElementById('radio-comms-dialog');
+        if (rcomms) rcomms.style.display = 'none';
+        
+        CREWMATES.forEach(c => {
+            if (!c.isPlayer && !c.isDead) {
+                c.path = [];
+                c.commsFixTimer = 0;
+                c.targetTaskName = '';
+            }
+        });
+        updateTaskUI();
+        updateMiniMapTasks();
+        showNotification("📡 COMMUNICATIONS RESTORED!", "success");
+        triggerCriticalSabotageCooldowns('comms');
+    }
+}
+
 function updateSabotageButtonStates() {
+    // If player is an Engineer, customize the sabotage panel display style
+    if (gameStarted && player.role === 'engineer') {
+        const titleEl = document.getElementById('sabotage-map-title');
+        if (titleEl) {
+            titleEl.innerText = `Engineer Fix Terminal (Fixes Left: ${engineerSabotageFixesRemaining})`;
+        }
+        for (let room in activeSabotages) {
+            const btn = document.getElementById(`sab-btn-${room}`);
+            if (btn) {
+                let isRoomActiveSabotaged = false;
+                if (room === 'reactor') isRoomActiveSabotaged = (reactorSabotageTimer > 0);
+                else if (room === 'o2') isRoomActiveSabotaged = (o2SabotageTimer > 0);
+                else if (room === 'electrical-lights') isRoomActiveSabotaged = (electricalSabotageTimer > 0);
+                else if (room === 'comms') isRoomActiveSabotaged = isCommsSabotaged;
+
+                if (isRoomActiveSabotaged && engineerSabotageFixesRemaining > 0) {
+                    btn.style.display = 'flex';
+                    btn.classList.remove('on-cooldown');
+                    btn.style.opacity = '1';
+                    btn.style.background = 'radial-gradient(circle, #10b981 0%, #15803d 100%)';
+                    btn.style.borderColor = '#4ade80';
+                    btn.style.boxShadow = '0 0 15px rgba(34, 197, 94, 0.9)';
+                    
+                    if (room === 'reactor') btn.innerText = '☢ FIX';
+                    else if (room === 'electrical-lights') btn.innerText = '⚡ FIX';
+                    else if (room === 'comms') btn.innerText = '📶 FIX';
+                    else if (room === 'o2') btn.innerText = 'O2 FIX';
+                } else {
+                    btn.style.display = 'none';
+                }
+            }
+        }
+        return;
+    }
+
+    // Default title update to Sabotage Map
+    const titleEl = document.getElementById('sabotage-map-title');
+    if (titleEl) {
+        titleEl.innerText = "Sabotage Map";
+    }
+
     const criticalActive = isCriticalSabotageActive();
     for (let room in activeSabotages) {
         const btn = document.getElementById(`sab-btn-${room}`);
         if (btn) {
+            btn.style.display = 'flex';
+            btn.style.background = "";
+            btn.style.borderColor = "";
+            btn.style.boxShadow = "";
+            
             const timeRemaining = activeSabotages[room];
             if (timeRemaining > 0) {
                 btn.classList.add('on-cooldown');
                 btn.style.opacity = '0.5';
                 btn.innerText = Math.ceil(timeRemaining);
             } else if (criticalActive) {
-                // If a critical sabotage is active, all other buttons are disabled/inactive
                 btn.classList.add('on-cooldown');
                 btn.style.opacity = '0.4';
                 if (room === 'reactor') btn.innerText = '☢';
@@ -8053,7 +10245,10 @@ function updateSabotageButtonStates() {
 }
 
 document.getElementById('sabotage-btn').addEventListener('click', () => {
-    if (player.role !== 'impostor' || player.isDead) return;
+    if (player.isDead) return;
+    if (player.role !== 'impostor' && player.role !== 'engineer' && player.role !== 'spy' && player.role !== 'janitor') return;
+    
+    updateSabotageButtonStates();
     document.getElementById('sabotage-map-dialog').style.display = 'block';
 });
 
@@ -8064,6 +10259,28 @@ document.getElementById('close-sabotage-map').addEventListener('click', () => {
 document.querySelectorAll('.sabotage-room-btn').forEach(btn => {
     btn.addEventListener('click', () => {
         const room = btn.getAttribute('data-room');
+        
+        // INTERCEPT CLICK FOR ENGINEER INSTANT FIX
+        if (player.role === 'engineer') {
+            let isSabOn = false;
+            if (room === 'reactor') isSabOn = (reactorSabotageTimer > 0);
+            else if (room === 'o2') isSabOn = (o2SabotageTimer > 0);
+            else if (room === 'electrical-lights') isSabOn = (electricalSabotageTimer > 0);
+            else if (room === 'comms') isSabOn = isCommsSabotaged;
+            
+            if (isSabOn) {
+                if (engineerSabotageFixesRemaining <= 0) {
+                    showNotification("⚠️ NO INSTANT FIX CHARGES REMAINING!", "warning");
+                    return;
+                }
+                engineerSabotageFixesRemaining--;
+                forceFixSabotage(room);
+                document.getElementById('sabotage-map-dialog').style.display = 'none';
+                updateSabotageButtonStates();
+            }
+            return;
+        }
+
         if (activeSabotages[room] && activeSabotages[room] > 0) return;
 
         if (isCriticalSabotageActive()) {
@@ -8203,6 +10420,327 @@ document.querySelectorAll('.sabotage-room-btn').forEach(btn => {
         playDoorLockSound();
         showNotification(`🔒 DOOR SABOTAGED: ${room.toUpperCase()} ENTRANCES LOCKED!`, "error");
     });
+});
+
+// --- SPY MECHANICS & EVENT HANDLERS ---
+function updateSpyUI(dt) {
+    const sampleBtn = document.getElementById('spy-sample-btn');
+    const disguiseBtn = document.getElementById('spy-disguise-btn');
+    const cancelBtn = document.getElementById('spy-cancel-btn');
+    if (!sampleBtn || !disguiseBtn || !cancelBtn) return;
+
+    // Tick down sample cooldown
+    if (!player.sampleCooldown) player.sampleCooldown = 0;
+    if (player.sampleCooldown > 0) {
+        player.sampleCooldown -= dt;
+        if (player.sampleCooldown < 0) player.sampleCooldown = 0;
+    }
+
+    // Tick down disguise timer
+    if (!player.disguiseTimer) player.disguiseTimer = 0;
+    if (player.disguiseTimer > 0) {
+        player.disguiseTimer -= dt;
+        if (player.disguiseTimer <= 0) {
+            player.disguiseTimer = 0;
+            cancelSpyDisguise(true); // Auto-expire!
+        }
+    }
+
+    // Determine state
+    if (player.disguise) {
+        // Disguised! Only show CANCEL button
+        if (sampleBtn) sampleBtn.style.display = 'none';
+        if (disguiseBtn) disguiseBtn.style.display = 'none';
+        if (cancelBtn) cancelBtn.style.display = 'flex';
+        
+        const secsLeft = Math.ceil(player.disguiseTimer / 1000);
+        cancelBtn.innerText = `CANCEL (${secsLeft}s)`;
+    } else if (player.sample) {
+        // Sample exists, show DISGUISE button
+        if (sampleBtn) sampleBtn.style.display = 'none';
+        if (disguiseBtn) disguiseBtn.style.display = 'flex';
+        if (cancelBtn) cancelBtn.style.display = 'none';
+
+        if (player.sampleCooldown > 0) {
+            disguiseBtn.classList.add('disabled');
+            disguiseBtn.innerText = `COOLDOWN\n(${Math.ceil(player.sampleCooldown / 1000)}s)`;
+            disguiseBtn.style.pointerEvents = 'none';
+        } else {
+            disguiseBtn.classList.remove('disabled');
+            disguiseBtn.innerText = `DISGUISE\n[${player.sample.name}]`;
+            disguiseBtn.style.pointerEvents = 'auto';
+        }
+    } else {
+        // No sample, show SAMPLE button
+        if (sampleBtn) sampleBtn.style.display = 'flex';
+        if (disguiseBtn) disguiseBtn.style.display = 'none';
+        if (cancelBtn) cancelBtn.style.display = 'none';
+
+        if (player.sampleCooldown > 0) {
+            sampleBtn.classList.add('disabled');
+            sampleBtn.innerText = `COOLDOWN\n(${Math.ceil(player.sampleCooldown / 1000)}s)`;
+            sampleBtn.style.pointerEvents = 'none';
+        } else {
+            sampleBtn.classList.remove('disabled');
+            sampleBtn.style.pointerEvents = 'auto';
+
+            // Check proximity
+            let nearestPerson = null;
+            let minDist = Infinity;
+            
+            CREWMATES.forEach(c => {
+                if (!c.isPlayer && !c.isDead && c.role !== 'impostor' && c.role !== 'spy') {
+                    let d = Math.hypot(c.x - player.x, c.y - player.y);
+                    if (d < minDist) {
+                        minDist = d;
+                        nearestPerson = c;
+                    }
+                }
+            });
+
+            if (nearestPerson && minDist < 180) {
+                // Enable button and show target
+                sampleBtn.innerText = `SAMPLE\n[${nearestPerson.name}]`;
+                sampleBtn.onclick = function() {
+                    takeSpySample(nearestPerson);
+                };
+            } else {
+                sampleBtn.innerText = "SAMPLE\n(TOO FAR)";
+                sampleBtn.onclick = null;
+            }
+        }
+    }
+}
+
+function takeSpySample(target) {
+    if (player.sampleCooldown > 0) return;
+    
+    player.sample = {
+        id: target.id,
+        name: target.name,
+        color: target.color
+    };
+    
+    // Play sci-fi double audio chirp
+    try {
+        playPhaseTransitionBeep(523.25, 100);
+        setTimeout(() => playPhaseTransitionBeep(783.99, 150), 100);
+    } catch(e) {}
+    
+    showNotification(`🧬 DNA Sample taken from ${target.name}!`, "success");
+    player.sampleCooldown = 10000; // 10s sample cooldown starts
+}
+
+function startSpyDisguise() {
+    if (!player.sample || player.sampleCooldown > 0) return;
+    
+    player.disguise = {
+        id: player.sample.id,
+        name: player.sample.name,
+        color: player.sample.color
+    };
+    player.disguiseTimer = 10000; // 10s duration
+    
+    try {
+        playPhaseTransitionBeep(330, 200);
+        setTimeout(() => playPhaseTransitionBeep(440, 200), 200);
+    } catch(e) {}
+    
+    showNotification(`🎭 Disguised as ${player.sample.name}!`, "warning");
+}
+
+function cancelSpyDisguise(autoExpired = false) {
+    player.disguise = null;
+    player.disguiseTimer = 0;
+    player.sample = null; // Clear sample on cancel/expire!
+    player.sampleCooldown = 10000; // Start reusable cooldown!
+    
+    try {
+        playPhaseTransitionBeep(440, 100);
+        setTimeout(() => playPhaseTransitionBeep(220, 250), 100);
+    } catch(e) {}
+    
+    if (autoExpired) {
+        showNotification("🕵️‍♂️ Disguise expired. DNA sample degraded.", "info");
+    } else {
+        showNotification("🕵️‍♂️ Disguise cancelled. DNA sample discarded.", "info");
+    }
+}
+
+function resetAllSpyDisguises() {
+    CREWMATES.forEach(c => {
+        c.disguise = null;
+        c.disguiseTimer = 0;
+        c.sample = null;
+        c.sampleDelay = 0;
+    });
+}
+
+// --- DOCTOR MECHANICS & EVENT HANDLERS ---
+function updateDoctorUI() {
+    const moveBtn = document.getElementById('doctor-move-btn');
+    const healBtn = document.getElementById('doctor-heal-btn');
+    if (!moveBtn || !healBtn) return;
+
+    // 1. Move/Drop button logic
+    if (player.draggingBodyId !== undefined && player.draggingBodyId !== null) {
+        moveBtn.style.display = 'flex';
+        moveBtn.innerText = "DROP";
+    } else {
+        let nearestBodyToPlayer = null;
+        let minDistToPlayer = Infinity;
+        deadBodies.forEach(body => {
+            let dist = Math.hypot(body.x - player.x, body.y - player.y);
+            if (dist < minDistToPlayer) {
+                minDistToPlayer = dist;
+                nearestBodyToPlayer = body;
+            }
+        });
+
+        if (nearestBodyToPlayer && minDistToPlayer < 75) {
+            moveBtn.style.display = 'flex';
+            moveBtn.innerText = "MOVE";
+        } else {
+            moveBtn.style.display = 'none';
+        }
+    }
+
+    // 2. Heal button logic
+    const targetX = 0.431 * mapW;
+    const targetY = 0.446 * mapH;
+    const playerNearCircle = Math.hypot(player.x - targetX, player.y - targetY) < 80;
+    
+    let bodyInCircle = false;
+    deadBodies.forEach(body => {
+        let distToTarget = Math.hypot(body.x - targetX, body.y - targetY);
+        if (distToTarget < 50) {
+            bodyInCircle = true;
+        }
+    });
+
+    if (playerNearCircle && bodyInCircle) {
+        healBtn.style.display = 'flex';
+    } else {
+        healBtn.style.display = 'none';
+    }
+}
+
+function reviveDeadBody(bodyObj) {
+    // Force resuscitation coordinates to MedBay clinical green + coordinate (0.431 * mapW, 0.446 * mapH)
+    const targetX = 0.431 * mapW;
+    const targetY = 0.446 * mapH;
+
+    // Pulse animation details centered at the clinical unit
+    revivalEffectTimer = 1.5;
+    revivalEffectX = targetX;
+    revivalEffectY = targetY;
+
+    const victimChar = CREWMATES.find(c => c.id === bodyObj.id);
+    if (victimChar) {
+        // Place the character exactly at the clinical resuscitation center coordinates
+        victimChar.x = targetX;
+        victimChar.y = targetY;
+        
+        victimChar.isDead = false;
+        victimChar.killerToAccuse = bodyObj.killedBy; 
+        victimChar.isRevived = true;
+
+        if (victimChar.isPlayer) {
+            showNotification("🧪 REVIVED! You are back to life. Expose your killer!", "success");
+        } else {
+            victimChar.speechText = "🩹 I WAS REVIVED! RUNNING TO EXPOSE IMPOSTOR!";
+            setTimeout(() => { if (victimChar) victimChar.speechText = ""; }, 4000);
+            
+            victimChar.urgentMeetingTarget = true;
+            // Guide bot instantly to emergency cafeteria center starting from their new clinical coordinates
+            victimChar.path = findAPath(victimChar.x, victimChar.y, 0.54 * mapW, 0.28 * mapH);
+            if (victimChar.path && victimChar.path.length > 1) {
+                victimChar.path.shift();
+            }
+        }
+    }
+
+    // Remove body from deadBodies
+    deadBodies = deadBodies.filter(b => b.id !== bodyObj.id);
+
+    // Release carrier dragging pointers
+    CREWMATES.forEach(char => {
+        if (char.draggingBodyId === bodyObj.id) {
+            char.draggingBodyId = null;
+        }
+    });
+
+    // Sound effect trigger
+    try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+            const audioCtx = new AudioContextClass();
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+            osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.3); // G5
+            osc.frequency.exponentialRampToValueAtTime(1046.50, audioCtx.currentTime + 0.6); // C6
+            
+            gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.8);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.8);
+        }
+    } catch (e) {}
+
+    showNotification("💉 HEAL COMPLETED: CREWMATE REVIVED SUCCESSFULLY!", "success");
+}
+
+// Doctor Button event listeners triggers
+document.getElementById('doctor-move-btn').addEventListener('click', () => {
+    if (player.isDead || player.role !== 'doctor') return;
+    
+    if (player.draggingBodyId !== undefined && player.draggingBodyId !== null) {
+        player.draggingBodyId = null;
+        showNotification("💼 Body placed on floor", "info");
+        playSwitchSound();
+    } else {
+        let nearestBodyToPlayer = null;
+        let minDistToPlayer = Infinity;
+        deadBodies.forEach(body => {
+            let dist = Math.hypot(body.x - player.x, body.y - player.y);
+            if (dist < minDistToPlayer) {
+                minDistToPlayer = dist;
+                nearestBodyToPlayer = body;
+            }
+        });
+
+        if (nearestBodyToPlayer && minDistToPlayer < 75) {
+            player.draggingBodyId = nearestBodyToPlayer.id;
+            showNotification("🩹 Moving dead body with you...", "success");
+            playSwitchSound();
+        }
+    }
+});
+
+document.getElementById('doctor-heal-btn').addEventListener('click', () => {
+    if (player.isDead || player.role !== 'doctor') return;
+    
+    const targetX = 0.431 * mapW;
+    const targetY = 0.446 * mapH;
+    const playerNearCircle = Math.hypot(player.x - targetX, player.y - targetY) < 80;
+    
+    let healedBody = null;
+    deadBodies.forEach(body => {
+        let distToTarget = Math.hypot(body.x - targetX, body.y - targetY);
+        if (distToTarget < 50) {
+            healedBody = body;
+        }
+    });
+
+    if (playerNearCircle && healedBody) {
+        reviveDeadBody(healedBody);
+    }
 });
 
 // Admin & Security Desk terminal interaction handlers
@@ -8425,7 +10963,7 @@ canvas.addEventListener('click', handleCanvasClick);
 
 canvas.addEventListener('touchstart', e => {
     if(!gameStarted) return;
-    if ((player.role === 'impostor' || player.role === 'joker') && player.ventingNode) {
+    if ((player.role === 'impostor' || player.role === 'joker' || player.role === 'engineer' || player.role === 'janitor') && player.ventingNode) {
         handleCanvasClick(e);
         return;
     }

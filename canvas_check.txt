@@ -1,0 +1,49 @@
+17:        canvas { display: block; }
+817:        .security-camera-canvas {
+2258:            <canvas id="radio-waveform-canvas" width="324" height="154" style="display: block; width: 100%; height: 100%;"></canvas>
+2390:                <canvas id="cam-canvas-0" class="security-camera-canvas"></canvas>
+2394:                <canvas id="cam-canvas-1" class="security-camera-canvas"></canvas>
+2398:                <canvas id="cam-canvas-2" class="security-camera-canvas"></canvas>
+2402:                <canvas id="cam-canvas-3" class="security-camera-canvas"></canvas>
+2484:    <canvas id="gameCanvas"></canvas>
+2487:const canvas = document.getElementById('gameCanvas');
+2488:const ctx = canvas.getContext('2d');
+3258:        const visualCanvas = document.createElement('canvas');
+3270:            const off = document.createElement('canvas');
+3518:        camera.x = player.x - canvas.width / 2;
+3519:        camera.y = player.y - canvas.height / 2;
+3642:        const centerX = canvas.width / 2;
+3643:        const centerY = canvas.height / 2;
+3648:        const aspect = (canvas.width - 2 * margin) / (canvas.height - 2 * margin);
+3653:                edgeX = canvas.width - margin;
+3660:                edgeY = canvas.height - margin;
+3700:        const textY = (edgeY < canvas.height - 70) ? 24 : -24;
+3970:        camera.x = player.x - canvas.width / 2;
+3971:        camera.y = player.y - canvas.height / 2;
+6164:    camera.x += (player.x - canvas.width/2 - camera.x) * 0.1;
+6165:    camera.y += (player.y - canvas.height/2 - camera.y) * 0.1;
+6304:    if (px < -50 || px > canvas.width + 100 || py < -50 || py > canvas.height + 100) return;
+6460:    if (px < -50 || px > canvas.width + 100 || py < -50 || py > canvas.height + 100) return;
+6611:    if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
+6612:        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+6748:    ctx.fillRect(0, 0, canvas.width, canvas.height);
+7475:        const cCanvas = document.getElementById('cam-canvas-' + idx);
+7485:        // Clear canvas
+7575:                // Calculate relative positions on canvas
+8376:    const rect = canvas.getBoundingClientRect();
+8434:canvas.addEventListener('click', handleCanvasClick);
+8436:canvas.addEventListener('touchstart', e => {
+8446:canvas.addEventListener('touchmove', e => {
+8456:canvas.addEventListener('touchend', () => joystick.active = false);
+8830:    const canvas = document.getElementById('radio-waveform-canvas');
+8831:    if (!canvas) return;
+8832:    const ctx = canvas.getContext('2d');
+8835:    ctx.clearRect(0, 0, canvas.width, canvas.height);
+8840:    for (let x = 0; x < canvas.width; x += 30) {
+8843:        ctx.lineTo(x, canvas.height);
+8846:    for (let y = 0; y < canvas.height; y += 30) {
+8849:        ctx.lineTo(canvas.width, y);
+8860:    for (let x = 0; x < canvas.width; x++) {
+8862:        let y = canvas.height / 2 + Math.sin(x * baseFreq + waveOffset) * 32;
+8872:    for (let x = 0; x < canvas.width; x++) {
+8875:        let y = canvas.height / 2 + Math.sin(x * baseFreq + waveOffset * 0.85) * 32 + noiseAmt;

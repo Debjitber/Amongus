@@ -1,0 +1,67 @@
+972:        #kill-btn {
+978:        #kill-btn.disabled {
+2352:    <div id="kill-btn" class="imp-btn">KILL</div>
+2612:let witnessedKills = {}; // maps crewmateId => killerId
+2617:function registerWitnessAndClues(killerId, victimX, victimY) {
+2619:        if (c.id !== killerId && !c.isDead && c.role !== 'impostor') {
+2625:                // Witnessed the kill with 100% certainty (Circumstance B)
+2626:                witnessedKills[c.id] = killerId;
+2627:                console.log(`[Meeting Info] ${c.name} witnessed ${killerId} killing at distance ${dist}`);
+2630:                clues[c.id] = { suspectId: killerId, room: getClosestRoomName(victimX, victimY) };
+2631:                console.log(`[Meeting Info] ${c.name} got clue on ${killerId} near ${getClosestRoomName(victimX, victimY)}`);
+2741:let killCooldownTimer = 0;
+2742:const KILL_COOLDOWN_MAX = 20;
+3173:                    document.getElementById('kill-btn').style.display = 'flex';
+3177:                    killCooldownTimer = KILL_COOLDOWN_MAX;
+3188:                    // Sheriff UI settings (has kill cooldown of 10s)
+3189:                    document.getElementById('kill-btn').style.display = 'flex';
+3193:                    killCooldownTimer = 10;
+3205:                    document.getElementById('kill-btn').style.display = 'none';
+3220:                    document.getElementById('kill-btn').style.display = 'none';
+4194:    // Circumstance B: Saw the Killer (100% certainty)
+4195:    // Lock vote onto the killer forever
+4196:    if (witnessedKills[bot.id] !== undefined) {
+4197:        let suspectId = witnessedKills[bot.id];
+4630:        let isAccused = lowerText.includes('sus') || lowerText.includes('impostor') || lowerText.includes('vent') || lowerText.includes('kill') || lowerText.includes('vote') || lowerText.includes('it\'s') || lowerText.includes('its') || lowerText.includes('killer');
+4829:            witnessedKills[b.id] === undefined && 
+4844:            witnessedKills[b.id] === undefined && 
+4864:        witnessedKills[b.id] !== undefined || witnessedVents[b.id] !== undefined
+4868:            const killerId = witnessedKills[wit.id] !== undefined ? witnessedKills[wit.id] : witnessedVents[wit.id];
+4869:            const suspect = CREWMATES.find(c => c.id === killerId);
+4876:                    msg = `${suspect.name} killed right in front of me in ${currentMeetingContext.bodyRoom}! Vote ${suspect.name}!`;
+4881:                currentMeetingContext.accusedBy[killerId] = wit.id;
+4911:        witnessedKills[b.id] === undefined && 
+5017:    witnessedKills = {};
+5120:        c.killCooldown = 12000 + Math.random() * 8000; // Random initial cooldown
+5229:        triggerEndScreen("IMPOSTORS WIN", "all-killed");
+5328:    // Decrement player kill cooldown if applicable
+5329:    if ((player.role === 'impostor' || player.role === 'sheriff') && killCooldownTimer > 0) {
+5330:        killCooldownTimer -= dt / 1000;
+5331:        if (killCooldownTimer < 0) killCooldownTimer = 0;
+5332:        let killBtn = document.getElementById('kill-btn');
+5333:        if (killCooldownTimer <= 0) {
+5334:            killBtn.classList.remove('disabled');
+5335:            killBtn.innerHTML = "KILL";
+5337:            killBtn.classList.add('disabled');
+5338:            killBtn.innerHTML = Math.ceil(killCooldownTimer);
+5767:            // Decement bot's kill cooldown
+5768:            if (!bot.killCooldown) bot.killCooldown = 0;
+5769:            if (bot.killCooldown > 0) bot.killCooldown -= dt;
+5802:            // Core Kill search logic if cooldown is clear
+5803:            if (bot.killCooldown <= 0) {
+5839:                    bot.killCooldown = 15000 + Math.random() * 10000; // Reset Cooldown
+6044:        const kb = document.getElementById('kill-btn');
+7722:        document.getElementById('kill-btn').style.display = 'flex';
+7730:        killCooldownTimer = KILL_COOLDOWN_MAX;
+7737:        document.getElementById('kill-btn').style.display = 'flex';
+7742:        killCooldownTimer = 10; // Sheriff cooldown 10 sec
+7749:        document.getElementById('kill-btn').style.display = 'none';
+7760:        document.getElementById('kill-btn').style.display = 'none';
+7818:document.getElementById('kill-btn').addEventListener('click', () => {
+7819:    if (player.isDead || killCooldownTimer > 0) return;
+7850:            killCooldownTimer = KILL_COOLDOWN_MAX;
+7852:            // Visual effect on kill button
+7853:            let btn = document.getElementById('kill-btn');
+7889:                killCooldownTimer = 10; // Sheriff cooldown 10 sec on success
+7891:                let btn = document.getElementById('kill-btn');
+7908:                document.getElementById('kill-btn').style.display = 'none';

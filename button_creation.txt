@@ -1,0 +1,81 @@
+src/App.tsx:        <button 
+src/App.tsx:        </button>
+src/App.tsx:        <button 
+src/App.tsx:        </button>
+src/App.tsx:          <button 
+src/App.tsx:          </button>
+index.html:        /* Restart Button style */
+index.html:        /* Map Button & Dialogue */
+index.html:        /* Use Button style */
+index.html:        /* Impostor UI Buttons */
+index.html:        /* Bottom Section containing Skip Vote button and Countdown Timer */
+index.html:            animation: mic-button-glow-anim 1.2s infinite alternate;
+index.html:        @keyframes mic-button-glow-anim {
+index.html:        /* Report Button style */
+index.html:            <button id="close-role-select">✕</button>
+index.html:        <button id="close-map">Close Map</button>
+index.html:            <button class="sabotage-room-btn" id="sab-btn-cafeteria" data-room="cafeteria" style="left: 55%; top: 21.2%;" title="Sabotage Cafeteria Doors">✕</button>
+index.html:            <button class="sabotage-room-btn" id="sab-btn-upperengine" data-room="upperengine" style="left: 21%; top: 22.0%;" title="Sabotage Upper Engine Doors">✕</button>
+index.html:            <button class="sabotage-room-btn" id="sab-btn-lowerengine" data-room="lowerengine" style="left: 21%; top: 65.0%;" title="Sabotage Lower Engine Doors">✕</button>
+index.html:            <button class="sabotage-room-btn" id="sab-btn-storage" data-room="storage" style="left: 54.0%; top: 73.0%;" title="Sabotage Storage Doors">✕</button>
+index.html:            <button class="sabotage-room-btn" id="sab-btn-medbat" data-room="medbat" style="left: 39.5%; top: 31.0%;" title="Sabotage Medbay Doors">✕</button>
+index.html:            <button class="sabotage-room-btn" id="sab-btn-electrical" data-room="electrical" style="left: 36.5%; top: 62.0%;" title="Sabotage Electrical Doors">✕</button>
+index.html:            <button class="sabotage-room-btn" id="sab-btn-electrical-lights" data-room="electrical-lights" style="left: 42%; top: 62.0%; font-size: 20px; background: radial-gradient(circle, #3b82f6 0%, #1e40af 100%); border-color: #3b82f6; box-shadow: 0 0 12px rgba(59, 130, 246, 0.9);" title="Sabotage Electrical Lights">⚡</button>
+index.html:            <button class="sabotage-room-btn" id="sab-btn-comms" data-room="comms" style="left: 70%; top: 50%; font-size: 20px; background: radial-gradient(circle, #52525b 0%, #27272a 100%); border-color: #71717a; box-shadow: 0 0 12px rgba(113, 113, 122, 0.9);" title="Sabotage Comms">📶</button>
+index.html:            <button class="sabotage-room-btn" id="sab-btn-o2" data-room="o2" style="left: 70%; top: 20%; font-size: 20px; background: radial-gradient(circle, #93c5fd 0%, #3b82f6 100%); border-color: #60a5fa; box-shadow: 0 0 12px rgba(59, 130, 246, 0.9);" title="Sabotage O2">O2</button>
+index.html:            <button class="sabotage-room-btn" id="sab-btn-reactor" data-room="reactor" style="left: 11.5%; top: 48.0%; font-size: 20px; background: radial-gradient(circle, #f59e0b 0%, #b45309 100%); border-color: #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.9);" title="Sabotage Reactor">☢</button>
+index.html:        <button id="close-sabotage-map">Close Sabotage Map</button>
+index.html:        <button id="close-reactor-pad" style="padding: 8px 24px; background: #1e293b; border: 1.5px solid #334155; color: #cbd5e1; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.15s; font-size: 12px; font-family: inherit;">ESC SCANNER</button>
+index.html:        <button id="close-radio-comms" style="margin-top: 18px; width: 100%; padding: 10px 0; background: #1e293b; border: 1.5px solid #334155; border-radius: 8px; color: #94a3b8; font-size: 13px; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: all 0.15s ease-out; outline: none;">Close Radio</button>
+index.html:        <button id="close-electrical-panel" style="padding: 8px 24px; background: #1e293b; border: 1.5px solid #334155; color: #cbd5e1; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.15s; font-size: 12px; font-family: inherit;">CLOSE PANEL</button>
+index.html:            <button onclick="pressO2Key('1')" style="padding: 15px 0; background: #1e293b; border: 1.5px solid #334155; color: #fff; border-radius: 6px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.1s;">1</button>
+index.html:            <button onclick="pressO2Key('2')" style="padding: 15px 0; background: #1e293b; border: 1.5px solid #334155; color: #fff; border-radius: 6px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.1s;">2</button>
+index.html:            <button onclick="pressO2Key('3')" style="padding: 15px 0; background: #1e293b; border: 1.5px solid #334155; color: #fff; border-radius: 6px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.1s;">3</button>
+index.html:            <button onclick="pressO2Key('4')" style="padding: 15px 0; background: #1e293b; border: 1.5px solid #334155; color: #fff; border-radius: 6px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.1s;">4</button>
+index.html:            <button onclick="pressO2Key('5')" style="padding: 15px 0; background: #1e293b; border: 1.5px solid #334155; color: #fff; border-radius: 6px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.1s;">5</button>
+index.html:            <button onclick="pressO2Key('6')" style="padding: 15px 0; background: #1e293b; border: 1.5px solid #334155; color: #fff; border-radius: 6px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.1s;">6</button>
+index.html:            <button onclick="pressO2Key('7')" style="padding: 15px 0; background: #1e293b; border: 1.5px solid #334155; color: #fff; border-radius: 6px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.1s;">7</button>
+index.html:            <button onclick="pressO2Key('8')" style="padding: 15px 0; background: #1e293b; border: 1.5px solid #334155; color: #fff; border-radius: 6px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.1s;">8</button>
+index.html:            <button onclick="pressO2Key('9')" style="padding: 15px 0; background: #1e293b; border: 1.5px solid #334155; color: #fff; border-radius: 6px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.1s;">9</button>
+index.html:            <button onclick="pressO2Key('C')" style="padding: 15px 0; background: #ef4444; border: 1.5px solid #f87171; color: #fff; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.1s;">CLR</button>
+index.html:            <button onclick="pressO2Key('0')" style="padding: 15px 0; background: #1e293b; border: 1.5px solid #334155; color: #fff; border-radius: 6px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.1s;">0</button>
+index.html:            <button onclick="pressO2Key('OK')" style="padding: 15px 0; background: #10b981; border: 1.5px solid #34d399; color: #fff; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.1s;">OK</button>
+index.html:        <button id="close-o2-keypad" style="padding: 8px 24px; background: #1e293b; border: 1.5px solid #334155; color: #cbd5e1; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.15s; font-size: 12px; font-family: inherit;">ESC CONSOLE</button>
+index.html:    <!-- Pulse Yellow Action Button (USE) in the Admin Room -->
+index.html:    <!-- Persistent Top Restart Button -->
+index.html:    <button id="restart-btn">🔄 RESTART</button>
+index.html:        <button id="end-restart-btn" style="padding: 14px 34px; background: radial-gradient(circle, #ef4444 40%, #b91c1c 100%); border: 3px solid #fff; border-radius: 30px; font-size: 18px; font-weight: 900; color: white; cursor: pointer; text-transform: uppercase; box-shadow: 0 0 25px rgba(239, 68, 68, 0.5); transition: all 0.2s ease;">Play Again</button>
+index.html:        <button id="close-admin">Close Monitor</button>
+index.html:        <button id="close-security">Close Monitor</button>
+index.html:            <!-- Bottom Row: Skip button and real-time countdown timer -->
+index.html:                <button id="skip-vote-btn">
+index.html:                </button>
+index.html:                    <button id="vote-chat-close" title="Close chat feed">✕</button>
+index.html:                    <button id="vote-chat-send">Send</button>
+index.html:        // Remove confirm buttons
+index.html:        // Prepare skip button action hook
+index.html:        // Voted Badge overlay microphone button
+index.html:                        <button class="vote-btn-yes">YES</button>
+index.html:                        <button class="vote-btn-no">NO</button>
+index.html:            <button class="vote-btn-yes">YES</button>
+index.html:            <button class="vote-btn-no">NO</button>
+index.html:    // Apply "Voted" mic button immediately to card layout
+index.html:    updateSabotageButtonStates();
+index.html:    // Make sure Top Restart Button is shown
+index.html:    // Toggle Admin and Security USE Button visibility near the Admin Task / Security Cameras / Emergency Button
+index.html:    // Toggle Report Button near dead bodies
+index.html:            updateSabotageButtonStates();
+index.html:            // Keep the vent button in EMERGE exit state
+index.html:                // Reset Vent button styling back to normal red play theme
+index.html:            // Visual effect on kill button
+index.html:        // Reset vent button UI style
+index.html:    updateSabotageButtonStates();
+index.html:function updateSabotageButtonStates() {
+index.html:                // If a critical sabotage is active, all other buttons are disabled/inactive
+index.html:            updateSabotageButtonStates();
+index.html:            updateSabotageButtonStates();
+index.html:            updateSabotageButtonStates();
+index.html:            updateSabotageButtonStates();
+index.html:        // Instant visual feedback on the map buttons
+index.html:        updateSabotageButtonStates();
+index.html:// Dialog buttons bindings

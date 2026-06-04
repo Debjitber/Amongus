@@ -19,9 +19,12 @@ export default function App() {
   const [botMessages, setBotMessages] = useState<Record<string, string>>({});
   const [observedBotId, setObservedBotId] = useState<string | null>(null);
   const [, setRenderTick] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const isGeneratingMessage = useRef(false);
 
   useEffect(() => {
+    if (isPaused) return;
+
     // Logic Loop: Runs math, state machines, and API interactions in the background (headless/culled)
     const logicInterval = setInterval(() => {
       // 0.2 seconds delta
@@ -88,12 +91,20 @@ export default function App() {
       clearInterval(logicInterval);
       clearInterval(renderInterval);
     };
-  }, []);
+  }, [isPaused]);
 
   const observedBot = botsRef.current.find(b => b.id === observedBotId);
 
   return (
     <div className="min-h-screen bg-gray-950 text-white p-8 font-sans">
+      <div className="flex justify-center mb-6">
+        <button 
+          onClick={() => setIsPaused(!isPaused)}
+          className={`px-6 py-2 rounded-full font-bold text-sm tracking-wide transition-all ${isPaused ? 'bg-green-600 text-white hover:bg-green-500' : 'bg-gray-800 text-gray-300 hover:bg-gray-700'}`}
+        >
+          {isPaused ? '▶ RESUME SIMULATION' : '⏸ PAUSE SIMULATION'}
+        </button>
+      </div>
       <h1 className="text-3xl font-bold mb-4 text-center text-gray-100">AI Simulation Cortex</h1>
       <p className="text-center text-gray-400 mb-8 max-w-xl mx-auto text-sm">
         Simulation runs globally at high-frequency in the background. Bots not under camera observation are mathematically solved but culled from rendering to optimize GPU load.

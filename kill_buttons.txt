@@ -1,0 +1,12 @@
+2612:let witnessedKills = {}; // maps crewmateId => killerId
+2626:                witnessedKills[c.id] = killerId;
+4194:    // Circumstance B: Saw the Killer (100% certainty)
+4196:    if (witnessedKills[bot.id] !== undefined) {
+4197:        let suspectId = witnessedKills[bot.id];
+4829:            witnessedKills[b.id] === undefined && 
+4844:            witnessedKills[b.id] === undefined && 
+4864:        witnessedKills[b.id] !== undefined || witnessedVents[b.id] !== undefined
+4868:            const killerId = witnessedKills[wit.id] !== undefined ? witnessedKills[wit.id] : witnessedVents[wit.id];
+4911:        witnessedKills[b.id] === undefined && 
+5017:    witnessedKills = {};
+5802:            // Core Kill search logic if cooldown is clear

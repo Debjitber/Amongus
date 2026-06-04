@@ -1,0 +1,49 @@
+                if (player.role === 'impostor') {
+                } else if (player.role === 'sheriff') {
+                } else if (player.role === 'joker') {
+                if (player.role === 'impostor') {
+                } else if (player.role === 'sheriff') {
+                } else if (player.role === 'joker') {
+        const isImpostorTeammate = (player.role === 'impostor' && c.role === 'impostor' && !c.isPlayer);
+    if (bot.role === 'impostor') {
+            if (resultsEjectedPerson.role === 'impostor') {
+            } else if (resultsEjectedPerson.role === 'joker') {
+            } else if (resultsEjectedPerson.role === 'sheriff') {
+        let remainingImps = CREWMATES.filter(c => c.role === 'impostor' && !c.isDead && (ejected ? c.id !== ejected.id : true)).length;
+        if (ejected && ejected.role === 'joker') {
+            if (ejected && ejected.role === 'joker') {
+            if (targetBot.role === 'impostor') {
+                const innocentTeammates = CREWMATES.filter(c => !c.isDead && c.id !== targetBot.id && c.id !== 0 && c.role === 'crewmate');
+                        if (suspect.role === 'impostor') {
+                            const innocentTeammates = CREWMATES.filter(c => !c.isDead && c.id !== suspect.id && c.id !== wit.id && c.role === 'crewmate');
+    CREWMATES.forEach(c => c.role = 'crewmate');
+        CREWMATES[0].role = 'impostor';
+    if (CREWMATES[0].role === 'impostor') {
+    impIds.forEach(id => CREWMATES[id].role = 'impostor');
+        CREWMATES[sheriffId].role = 'sheriff';
+        CREWMATES[jokerId].role = 'joker';
+        if (c.role === 'crewmate' || c.role === 'sheriff') {
+        if (c.role === 'impostor') {
+        } else if (c.role === 'sheriff') {
+        } else if (c.role === 'joker') {
+            ${createCrewmateSVG(c.color, c.role === 'impostor')}
+            if (c.role === 'impostor') {
+            } else if (c.role === 'crewmate' || c.role === 'sheriff') {
+    if ((player.role === 'impostor' || player.role === 'sheriff') && killCooldownTimer > 0) {
+        if (bot.isDead && bot.role === 'impostor') return;
+        if (bot.role === 'joker') {
+        if (bot.role === 'impostor') {
+        if (char.role === 'impostor') {
+    let isImp = (player.role === 'impostor' && char.role === 'impostor');
+    if (char.isPlayer && char.role === 'impostor') isImp = true;
+        if (c.role === 'impostor' && player.role !== 'impostor') return;
+    if (gameStarted && (player.role === 'impostor' || player.role === 'joker') && !player.isDead) {
+                if (c.role === 'impostor' && player.role === 'impostor') {
+    if (player.role === 'impostor') {
+    } else if (player.role === 'sheriff') {
+    } else if (player.role === 'joker') {
+    player.role = newRole;
+    if (player.role === 'impostor') {
+    } else if (player.role === 'sheriff') {
+            if (closestTarget.role === 'impostor') {
+    if ((player.role === 'impostor' || player.role === 'joker') && player.ventingNode) {
